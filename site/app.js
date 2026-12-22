@@ -1,0 +1,271 @@
+/* Engenharia de Software · Anotações
+   Site estático: lê site/dados.json e os arquivos .md das aulas. */
+
+const $ = (s, el = document) => el.querySelector(s);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const norm = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+const REPO = 'https://github.com/luccas03x/Engenharia-de-Software';
+
+let D = [];          // disciplinas
+let BUSCA = null;    // índice de busca (carregado sob demanda)
+let filtro = 0;      // semestre selecionado na tela inicial (0 = todos)
+
+/* ---------- capas ---------- */
+const HUE = [280, 25, 330, 140, 200, 260, 170, 350, 45, 300, 0, 215];
+function capaSvg(i, w, h) {
+  const hu = HUE[i % HUE.length];
+  let r = i * 9301 + 49297;
+  const rnd = () => (r = (r * 9301 + 49297) % 233280) / 233280;
+  const pts = [...Array(16)].map(() => [rnd() * w, rnd() * h]);
+  let s = `<svg viewBox="0 0 ${w} ${h}" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="g${i}-${w}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="hsl(${hu},70%,22%)"/><stop offset="1" stop-color="hsl(${(hu + 40) % 360},80%,45%)"/></linearGradient></defs><rect width="${w}" height="${h}" fill="url(#g${i}-${w})"/>`;
+  const lim = w / 3.2;
+  pts.forEach((a, j) => pts.slice(j + 1).forEach(b => {
+    const d = Math.hypot(a[0] - b[0], a[1] - b[1]);
+    if (d < lim) s += `<line x1="${a[0]}" y1="${a[1]}" x2="${b[0]}" y2="${b[1]}" stroke="rgba(255,255,255,${(.35 * (1 - d / lim)).toFixed(2)})"/>`;
+  }));
+  pts.forEach(p => s += `<circle cx="${p[0]}" cy="${p[1]}" r="2" fill="rgba(255,255,255,.7)"/>`);
+  return s + '</svg>';
+}
+// Se existir uma imagem em assets/capas/<slug>.jpg (campo "capa" no dados.json), ela é usada no lugar da capa gerada.
+function capa(c, w, h) {
+  const i = D.indexOf(c);
+  if (c.capa) return { style: `style="background-image:linear-gradient(180deg,rgba(15,10,26,.05),rgba(15,10,26,.55)),url('${c.capa}')"`, svg: '' };
+  return { style: '', svg: capaSvg(i, w, h) };
+}
+
+/* ---------- utilidades ---------- */
+const nMats = c => c.aulas.reduce((s, a) => s + a.mats.length, 0);
+const totalAulas = () => D.reduce((s, c) => s + c.aulas.length, 0);
+const totalMats = () => D.reduce((s, c) => s + nMats(c), 0);
+const bySlug = slug => D.find(c => c.slug === slug);
+const btnMat = (m, big) => `<a class="btn${big ? ' big' : ''}" href="${esc(m.f)}" target="_blank" rel="noopener" onclick="event.stopPropagation()">📄 ${m.t}</a>`;
+
+/* ---------- barra lateral ---------- */
+function sidebar(ativo) {
+  const sems = [1, 2, 3, 4, 5, 6].map(s =>
+    `<a href="#/semestre/${s}" class="${ativo === 's' + s ? 'on' : ''}">${s}º semestre<span>${D.filter(c => c.sem === s).length}</span></a>`).join('');
+  $('#sidebar').innerHTML = `
+    <a class="logo" href="#/"><i>ES</i>Anotações</a>
+    <nav class="nav">
+      <a href="#/" class="${ativo === 'home' ? 'on' : ''}">🏠 Início</a>
+      <a href="#/materiais" class="${ativo === 'mat' ? 'on' : ''}">📎 Materiais<span>${totalMats()}</span></a>
+    </nav>
+    <div class="nav-t">Semestres</div>
+    <nav class="nav">${sems}</nav>`;
+}
+
+function topo(placeholder) {
+  return `<div class="top">
+    <label class="search">🔎 <input id="q" type="search" autocomplete="off" placeholder="${esc(placeholder)}"><kbd>/</kbd></label>
+    <a class="gh" href="${REPO}" target="_blank" rel="noopener">⭐ GitHub</a>
+    <div class="results" id="results" hidden></div>
+  </div>`;
+}
+
+/* ---------- telas ---------- */
+function telaInicio() {
+  sidebar(filtro ? 's' + filtro : 'home');
+  const lista = D.filter(c => !filtro || c.sem === filtro);
+  const stats = [['📚', D.length, 'Disciplinas'], ['📝', totalAulas(), 'Aulas anotadas'], ['📎', totalMats(), 'Slides e PDFs'], ['📆', 6, 'Semestres']];
+  $('#main').innerHTML = topo(`Buscar em ${totalAulas()} aulas, fórmulas, conceitos…`) + `
+    <section class="hero">
+      <small>ANOTAÇÕES DE AULA</small>
+      <h1>Engenharia de Software</h1>
+      <p>Universidade São Judas Tadeu · 2023 – 2025</p>
+    </section>
+    <div class="stats">${stats.map(s => `<div class="stat"><div class="ic">${s[0]}</div><div><b>${s[1]}</b><span>${s[2]}</span></div></div>`).join('')}</div>
+    <div class="bar">
+      <h2>Meus Cursos</h2>
+      <div class="chips">
+        <a class="chip ${!filtro ? 'on' : ''}" href="#/">Todos</a>
+        ${[1, 2, 3, 4, 5, 6].map(s => `<a class="chip ${filtro === s ? 'on' : ''}" href="#/semestre/${s}">${s}º</a>`).join('')}
+      </div>
+    </div>
+    <div class="grid">${lista.map(c => {
+      const k = capa(c, 340, 118);
+      return `<a class="card" href="#/d/${c.slug}">
+        <div class="cover" ${k.style}>${k.svg}<div class="em">${c.emoji}</div><div class="tag">${c.sem}º sem · ${c.ano}</div></div>
+        <div class="body"><h3>${esc(c.nome)}</h3><div class="prof">👤 ${esc(c.profs)}</div>
+        <div class="meta"><span>📝 <b>${c.aulas.length}</b> aulas</span><span>📎 <b>${nMats(c)}</b> materiais</span></div></div>
+      </a>`;
+    }).join('')}</div>
+    <p class="foot">Anotações pessoais feitas durante as aulas. Os slides e PDFs são dos professores de cada disciplina.</p>`;
+}
+
+function telaDisciplina(c, soMaterial) {
+  sidebar('s' + c.sem);
+  const k = capa(c, 1000, 150);
+  const aulas = c.aulas.filter(a => !soMaterial || a.mats.length);
+  const ini = c.aulas[0], fim = c.aulas[c.aulas.length - 1];
+  $('#main').innerHTML = topo(`Buscar em ${c.nome}…`) + `
+    <div class="crumb"><a href="#/">Início</a> › <a href="#/semestre/${c.sem}">${c.sem}º semestre</a> › <b>${esc(c.nome)}</b></div>
+    <section class="dhead">
+      <div class="dcover" ${k.style}>${k.svg}<div class="em">${c.emoji}</div><div><h1>${esc(c.nome)}</h1><p>${c.sem}º semestre · ${c.ano}</p></div></div>
+      <div class="dinfo">
+        <div><h4>Ementa</h4><p>${esc(c.ementa)}</p></div>
+        <div><h4>Informações</h4><div class="kv">
+          <span>Professores</span><b>${esc(c.profs)}</b>
+          <span>Aulas</span><b>${c.aulas.length}</b>
+          <span>Materiais</span><b>${nMats(c)}</b>
+          <span>Período</span><b>${ini.data} – ${fim.data}</b>
+        </div></div>
+      </div>
+    </section>
+    <section class="list">
+      <div class="lh"><h2>Aulas</h2><div class="chips">
+        <a class="chip ${!soMaterial ? 'on' : ''}" href="#/d/${c.slug}">Todas</a>
+        <a class="chip ${soMaterial ? 'on' : ''}" href="#/d/${c.slug}/material">Com material</a>
+      </div></div>
+      <div class="row hd"><span>#</span><span>Aula</span><span>Data</span><span>Professor</span><span></span></div>
+      ${aulas.map(a => `<a class="row" href="#/d/${c.slug}/${a.n}">
+        <span class="n">${String(a.n).padStart(2, '0')}</span><span class="t">${esc(a.nome)}</span>
+        <span class="d">${a.data}</span><span class="p">${esc(a.prof)}</span>
+        <span class="b">${a.mats.length ? a.mats.map(m => btnMat(m)).join('') : '<span class="btn off">sem material</span>'}</span>
+      </a>`).join('')}
+    </section>`;
+}
+
+async function telaAula(c, n) {
+  sidebar('s' + c.sem);
+  const a = c.aulas.find(x => x.n === n);
+  if (!a) return telaDisciplina(c);
+  const prev = c.aulas.find(x => x.n === n - 1), next = c.aulas.find(x => x.n === n + 1);
+  $('#main').innerHTML = topo(`Buscar em ${totalAulas()} aulas…`) + `
+    <div class="reader">
+      <div class="crumb"><a href="#/">Início</a> › <a href="#/semestre/${c.sem}">${c.sem}º semestre</a> › <a href="#/d/${c.slug}">${esc(c.nome)}</a> › <b>Aula ${a.n}</b></div>
+      <header class="ahead">
+        <a class="course" href="#/d/${c.slug}">${c.emoji} ${esc(c.nome)} · Aula ${a.n} de ${c.aulas.length}</a>
+        <h1>${esc(a.nome)}</h1>
+        <div class="info"><span>📅 ${a.data}</span><span>👤 ${esc(a.prof)}</span>
+          <span class="btns">${a.mats.map(m => btnMat(m, true)).join('')}<a class="btn big" href="${REPO}/blob/main/${esc(a.f)}" target="_blank" rel="noopener">⌥ Ver no GitHub</a></span>
+        </div>
+      </header>
+      <article class="md" id="md"><p class="loading">Carregando anotação…</p></article>
+      <nav class="pager">
+        ${prev ? `<a href="#/d/${c.slug}/${prev.n}"><small>← Aula anterior</small>${esc(prev.nome)}</a>` : ''}
+        ${next ? `<a class="next" href="#/d/${c.slug}/${next.n}"><small>Próxima aula →</small>${esc(next.nome)}</a>` : ''}
+      </nav>
+    </div>`;
+  try {
+    const txt = await (await fetch(a.f)).text();
+    $('#md').innerHTML = renderMd(txt, a.f);
+  } catch (e) {
+    $('#md').innerHTML = `<p class="loading">Não foi possível carregar esta aula. <a href="${REPO}/blob/main/${esc(a.f)}">Abrir no GitHub</a></p>`;
+  }
+}
+
+function telaMateriais() {
+  sidebar('mat');
+  $('#main').innerHTML = topo(`Buscar em ${totalAulas()} aulas…`) + `
+    <div class="bar"><h2>📎 Slides e PDFs dos professores</h2></div>
+    ${D.filter(c => nMats(c)).map(c => `<section class="list mat-group">
+      <div class="lh"><h2>${c.emoji} ${esc(c.nome)}</h2><span class="chip">${c.sem}º sem · ${c.ano}</span></div>
+      ${c.aulas.filter(a => a.mats.length).map(a => `<a class="row" href="#/d/${c.slug}/${a.n}">
+        <span class="n">${String(a.n).padStart(2, '0')}</span><span class="t">${esc(a.nome)}</span>
+        <span class="d">${a.data}</span><span class="p">${esc(a.prof)}</span>
+        <span class="b">${a.mats.map(m => btnMat(m)).join('')}</span></a>`).join('')}
+    </section>`).join('')}`;
+}
+
+/* ---------- markdown das aulas ---------- */
+function renderMd(txt, arquivo) {
+  // remove o cabeçalho (título + bloco de informações) e a navegação do rodapé, que o site já mostra
+  let linhas = txt.split('\n');
+  let i = 1;
+  while (i < linhas.length && (linhas[i].trim() === '' || linhas[i].startsWith('> '))) i++;
+  txt = linhas.slice(i).join('\n').replace(/\n---\n\n[^\n]*\n?$/, '\n');
+
+  const html = marked.parse(txt);
+  const box = document.createElement('div');
+  box.innerHTML = html;
+  const base = new URL(arquivo, document.baseURI);
+  box.querySelectorAll('img').forEach(img => { img.src = new URL(img.getAttribute('src'), base).href; img.loading = 'lazy'; });
+  box.querySelectorAll('a[href]').forEach(l => {
+    const h = l.getAttribute('href');
+    if (!/^(https?:|mailto:|#)/.test(h)) l.href = new URL(h, base).href;
+    l.target = '_blank'; l.rel = 'noopener';
+  });
+  // callouts do GitHub: > [!NOTE]
+  box.querySelectorAll('blockquote').forEach(bq => {
+    const p = bq.firstElementChild;
+    if (p && /^\s*\[!(NOTE|TIP|IMPORTANT|WARNING|CAUTION)\]/.test(p.innerHTML)) {
+      p.innerHTML = p.innerHTML.replace(/^\s*\[!\w+\]\s*(<br>)?\s*/, '');
+      if (!p.textContent.trim() && !p.querySelector('img,.katex')) p.remove();
+      bq.className = 'callout';
+    }
+  });
+  return box.innerHTML;
+}
+
+/* ---------- busca ---------- */
+async function carregarBusca() {
+  if (!BUSCA) BUSCA = (await (await fetch('site/busca.json')).json()).map(([ci, ai, t]) => {
+    const c = D[ci], a = c.aulas[ai];
+    return { c, a, t, k: norm(a.nome + ' ' + c.nome + ' ' + t) };
+  });
+  return BUSCA;
+}
+
+function trecho(t, termos) {
+  const n = norm(t);
+  let pos = Math.max(0, ...termos.map(x => n.indexOf(x)).filter(p => p >= 0).slice(0, 1));
+  const ini = Math.max(0, pos - 50);
+  let s = esc((ini ? '…' : '') + t.slice(ini, ini + 160) + '…');
+  termos.forEach(x => {
+    const re = new RegExp(x.replace(/[.*+?^${}()|[\]\\]/g, '\\$&').split('').map(ch => {
+      const v = { a: '[aáàâã]', e: '[eéê]', i: '[ií]', o: '[oóôõ]', u: '[uú]', c: '[cç]' }[ch];
+      return v || ch;
+    }).join(''), 'gi');
+    s = s.replace(re, m => `<mark>${m}</mark>`);
+  });
+  return s;
+}
+
+async function buscar(q) {
+  const box = $('#results');
+  const termos = norm(q).split(/\s+/).filter(x => x.length > 1);
+  if (!termos.length) { box.hidden = true; return; }
+  const idx = await carregarBusca();
+  const res = idx
+    .map(r => ({ r, score: termos.every(t => r.k.includes(t)) ? termos.reduce((s, t) => s + (norm(r.a.nome).includes(t) ? 10 : 0) + (norm(r.c.nome).includes(t) ? 3 : 0), 1) : 0 }))
+    .filter(x => x.score).sort((x, y) => y.score - x.score).slice(0, 12);
+  box.hidden = false;
+  box.innerHTML = res.length ? res.map(({ r }, i) => `<a href="#/d/${r.c.slug}/${r.a.n}" class="${i ? '' : 'sel'}">
+      <small>${r.c.emoji} ${esc(r.c.nome)} · Aula ${r.a.n} · ${r.a.data}</small>
+      <b>${esc(r.a.nome)}</b>${r.t.trim() ? `<p>${trecho(r.t, termos)}</p>` : ''}</a>`).join('')
+    : `<div class="empty">Nada encontrado para “${esc(q)}”.</div>`;
+}
+
+document.addEventListener('input', e => { if (e.target.id === 'q') buscar(e.target.value); });
+document.addEventListener('keydown', e => {
+  if (e.key === '/' && document.activeElement?.id !== 'q') { e.preventDefault(); $('#q')?.focus(); }
+  if (e.key === 'Escape') { const r = $('#results'); if (r) r.hidden = true; }
+  if (e.key === 'Enter' && document.activeElement?.id === 'q') { const s = $('#results a.sel'); if (s) location.hash = s.getAttribute('href'); }
+});
+document.addEventListener('click', e => { const r = $('#results'); if (r && !e.target.closest('.top')) r.hidden = true; });
+
+/* ---------- rotas ---------- */
+function rota() {
+  const p = location.hash.replace(/^#\/?/, '').split('/');
+  $('#sidebar').classList.remove('open');
+  window.scrollTo(0, 0);
+  filtro = 0;
+  if (p[0] === 'semestre') { filtro = +p[1] || 0; return telaInicio(); }
+  if (p[0] === 'materiais') return telaMateriais();
+  if (p[0] === 'd' && bySlug(p[1])) {
+    const c = bySlug(p[1]);
+    if (p[2] === 'material') return telaDisciplina(c, true);
+    if (p[2]) return telaAula(c, +p[2]);
+    return telaDisciplina(c);
+  }
+  telaInicio();
+}
+
+$('#menu-btn').addEventListener('click', () => $('#sidebar').classList.toggle('open'));
+window.addEventListener('hashchange', rota);
+
+(async () => {
+  marked.use(markedKatex({ throwOnError: false, nonStandard: true }));
+  D = await (await fetch('site/dados.json')).json();
+  rota();
+})();

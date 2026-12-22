@@ -1,0 +1,37 @@
+<h1 align="center">Engenharia de Software</h1>
+<p align="center"><i>Minhas anotações de aula do curso de Engenharia de Software da Universidade São Judas Tadeu</i></p>
+
+<p align="center">
+  <img src="assets/banner.png" alt="Banner: Engenharia de Software, anotações de aula, Universidade São Judas Tadeu, 2023 a 2025" width="100%">
+</p>
+
+<p align="center">
+  <a href="https://luccas03x.github.io/Engenharia-de-Software/"><b>🌐 Acessar o site das anotações</b></a>
+</p>
+
+---
+
+## 📌 Sobre
+
+Este repositório reúne as anotações que eu fiz durante as aulas do curso de **Engenharia de Software** na **Universidade São Judas Tadeu**, de **2023 a 2025**. Elas foram escritas originalmente no Notion e convertidas para Markdown.
+
+Para ler, o melhor caminho é o **[site](https://luccas03x.github.io/Engenharia-de-Software/)**, que tem as disciplinas organizadas por semestre, busca em todas as aulas, fórmulas renderizadas e os slides de cada aula.
+
+## ✨ O que tem no site
+
+- 📚 **Disciplinas** em cards, com filtro por semestre
+- 🔎 **Busca** em todas as aulas de uma vez
+- 📝 **Leitor de aulas** com fórmulas, imagens e navegação entre aulas
+- 📎 **Slides e PDFs** dos professores ligados a cada aula
+
+## 🛠️ Tecnologias
+
+- HTML, CSS e JavaScript puro
+- [marked](https://github.com/markedjs/marked) para ler os arquivos Markdown
+- [KaTeX](https://katex.org/) para as fórmulas
+- GitHub Pages para a hospedagem
+
+## ⚠️ Observações
+
+- São **anotações pessoais**, feitas durante as aulas. Podem ter erros ou simplificações.
+- Os **slides e PDFs** de cada aula foram feitos pelos professores das disciplinas e estão aqui só como material de consulta.
