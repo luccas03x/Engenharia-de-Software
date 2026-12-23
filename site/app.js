@@ -133,7 +133,7 @@ function telaDisciplina(c, soMaterial) {
       <div class="row hd"><span>#</span><span>Aula</span><span>Data</span><span>Professor</span><span></span></div>
       ${aulas.map(a => `<div class="row go" data-go="#/d/${c.slug}/${a.n}">
         <span class="n">${String(a.n).padStart(2, '0')}</span><span class="t">${esc(a.nome)}</span>
-        <span class="d">${a.data}</span><span class="p">${esc(a.prof)}</span>
+        <span class="d">${a.data}</span><span class="p" title="${esc(a.prof)}">${esc(a.prof)}</span>
         <span class="b">${a.mats.length ? a.mats.map(m => btnMat(m)).join('') : '<span class="btn off">sem material</span>'}</span>
       </div>`).join('')}
     </section>`;
@@ -176,7 +176,7 @@ function telaMateriais() {
       <div class="lh"><h2>${c.emoji} ${esc(c.nome)}</h2><span class="chip">${semCurto(c)}</span></div>
       ${c.aulas.filter(a => a.mats.length).map(a => `<div class="row go" data-go="#/d/${c.slug}/${a.n}">
         <span class="n">${String(a.n).padStart(2, '0')}</span><span class="t">${esc(a.nome)}</span>
-        <span class="d">${a.data}</span><span class="p">${esc(a.prof)}</span>
+        <span class="d">${a.data}</span><span class="p" title="${esc(a.prof)}">${esc(a.prof)}</span>
         <span class="b">${a.mats.map(m => btnMat(m)).join('')}</span></div>`).join('')}
     </section>`).join('')}`;
 }
