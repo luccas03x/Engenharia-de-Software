@@ -1,7 +1,7 @@
 # Arquiteturas Computacionais, Memória e Processador
 
 > 🔐 **Sistemas Computacionais e Segurança** · Aula 4 de 9  
-> 📅 09/09/2025 · 👤 Inês Brosso  
+> 📅 09/09/2025 · 👤 Maria Inês  
 > 📎 [Material da aula (PDF)](../materiais/aula-04-arquiteturas-computacionais-memoria-e.pdf)
 
 ## Processadores

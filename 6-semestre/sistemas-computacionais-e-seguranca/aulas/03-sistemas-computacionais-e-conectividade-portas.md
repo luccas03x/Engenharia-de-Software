@@ -1,7 +1,7 @@
 # Sistemas Computacionais e Conectividade Portas Lógicas
 
 > 🔐 **Sistemas Computacionais e Segurança** · Aula 3 de 9  
-> 📅 02/09/2025 · 👤 Inês Brosso  
+> 📅 02/09/2025 · 👤 Maria Inês  
 > 📎 [Material da aula (PDF)](../materiais/aula-03-sistemas-computacionais-e-conectividade.pdf)
 
 ## **Portas Lógicas: O Básico da Eletrônica Digital**

@@ -1,7 +1,7 @@
 # Cloud Computing
 
 > 🔐 **Sistemas Computacionais e Segurança** · Aula 9 de 9  
-> 📅 14/10/2025 · 👤 Inês Brosso  
+> 📅 14/10/2025 · 👤 Maria Inês  
 > 📎 [Material da aula (PDF)](../materiais/aula-09-cloud-computing.pdf)
 
 ## Introdução

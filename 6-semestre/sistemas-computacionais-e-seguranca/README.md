@@ -13,7 +13,7 @@ Políticas de segurança. Vulnerabilidades e ameaças. Proteção de dados e inf
 
 | | |
 |---|---|
-| 👤 **Professores** | Inês Brosso |
+| 👤 **Professores** | Maria Inês |
 | 📆 **Período** | 6º semestre de 2025 |
 | 📝 **Aulas** | 9 |
 
@@ -21,12 +21,12 @@ Políticas de segurança. Vulnerabilidades e ameaças. Proteção de dados e inf
 
 | # | Aula | Data | Professor | Material |
 |---|---|---|---|:-:|
-| 01 | [Tipos de Ameaças Cibernéticas: Como Funcionam, Impactos e Defesas](aulas/01-tipos-de-ameacas-ciberneticas-como-funcionam.md) | 19/08/2025 | Inês Brosso | [📄 PDF](materiais/aula-01-tipos-de-ameacas-ciberneticas-como-funcionam.pdf) |
-| 02 | [Arquitetura e Organização de Sistemas Computarizadores](aulas/02-arquitetura-e-organizacao-de-sistemas.md) | 26/08/2025 | Inês Brosso | [📄 PDF](materiais/aula-02-arquitetura-e-organizacao-de-sistemas.pdf) |
-| 03 | [Sistemas Computacionais e Conectividade Portas Lógicas](aulas/03-sistemas-computacionais-e-conectividade-portas.md) | 02/09/2025 | Inês Brosso | [📄 PDF](materiais/aula-03-sistemas-computacionais-e-conectividade.pdf) |
-| 04 | [Arquiteturas Computacionais, Memória e Processador](aulas/04-arquiteturas-computacionais-memoria-e-processador.md) | 09/09/2025 | Inês Brosso | [📄 PDF](materiais/aula-04-arquiteturas-computacionais-memoria-e.pdf) |
-| 05 | [Sistemas Operacionais](aulas/05-sistemas-operacionais.md) | 16/09/2025 | Inês Brosso | [📄 PDF](materiais/aula-05-sistemas-operacionais.pdf) |
-| 06 | [Mecanismos de Segurança](aulas/06-mecanismos-de-seguranca.md) | 23/09/2025 | Inês Brosso | [📄 PDF](materiais/aula-06-mecanismos-de-seguranca.pdf) |
-| 07 | [Análise de Riscos](aulas/07-analise-de-riscos.md) | 30/09/2025 | Inês Brosso | [📄 PDF](materiais/aula-07-analise-de-riscos.pdf) |
-| 08 | [IoT e IIoT](aulas/08-iot-e-iiot.md) | 07/10/2025 | Inês Brosso | [📄 PDF](materiais/aula-08-iot-e-iiot.pdf) |
-| 09 | [Cloud Computing](aulas/09-cloud-computing.md) | 14/10/2025 | Inês Brosso | [📄 PDF](materiais/aula-09-cloud-computing.pdf) |
+| 01 | [Tipos de Ameaças Cibernéticas: Como Funcionam, Impactos e Defesas](aulas/01-tipos-de-ameacas-ciberneticas-como-funcionam.md) | 19/08/2025 | Maria Inês | [📄 PDF](materiais/aula-01-tipos-de-ameacas-ciberneticas-como-funcionam.pdf) |
+| 02 | [Arquitetura e Organização de Sistemas Computarizadores](aulas/02-arquitetura-e-organizacao-de-sistemas.md) | 26/08/2025 | Maria Inês | [📄 PDF](materiais/aula-02-arquitetura-e-organizacao-de-sistemas.pdf) |
+| 03 | [Sistemas Computacionais e Conectividade Portas Lógicas](aulas/03-sistemas-computacionais-e-conectividade-portas.md) | 02/09/2025 | Maria Inês | [📄 PDF](materiais/aula-03-sistemas-computacionais-e-conectividade.pdf) |
+| 04 | [Arquiteturas Computacionais, Memória e Processador](aulas/04-arquiteturas-computacionais-memoria-e-processador.md) | 09/09/2025 | Maria Inês | [📄 PDF](materiais/aula-04-arquiteturas-computacionais-memoria-e.pdf) |
+| 05 | [Sistemas Operacionais](aulas/05-sistemas-operacionais.md) | 16/09/2025 | Maria Inês | [📄 PDF](materiais/aula-05-sistemas-operacionais.pdf) |
+| 06 | [Mecanismos de Segurança](aulas/06-mecanismos-de-seguranca.md) | 23/09/2025 | Maria Inês | [📄 PDF](materiais/aula-06-mecanismos-de-seguranca.pdf) |
+| 07 | [Análise de Riscos](aulas/07-analise-de-riscos.md) | 30/09/2025 | Maria Inês | [📄 PDF](materiais/aula-07-analise-de-riscos.pdf) |
+| 08 | [IoT e IIoT](aulas/08-iot-e-iiot.md) | 07/10/2025 | Maria Inês | [📄 PDF](materiais/aula-08-iot-e-iiot.pdf) |
+| 09 | [Cloud Computing](aulas/09-cloud-computing.md) | 14/10/2025 | Maria Inês | [📄 PDF](materiais/aula-09-cloud-computing.pdf) |

@@ -1,7 +1,7 @@
 # Tipos de Ameaças Cibernéticas: Como Funcionam, Impactos e Defesas
 
 > 🔐 **Sistemas Computacionais e Segurança** · Aula 1 de 9  
-> 📅 19/08/2025 · 👤 Inês Brosso  
+> 📅 19/08/2025 · 👤 Maria Inês  
 > 📎 [Material da aula (PDF)](../materiais/aula-01-tipos-de-ameacas-ciberneticas-como-funcionam.pdf)
 
 ## Introdução à Sistemas Computacionais e Segurança

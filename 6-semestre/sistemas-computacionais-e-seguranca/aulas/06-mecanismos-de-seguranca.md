@@ -1,7 +1,7 @@
 # Mecanismos de Segurança
 
 > 🔐 **Sistemas Computacionais e Segurança** · Aula 6 de 9  
-> 📅 23/09/2025 · 👤 Inês Brosso  
+> 📅 23/09/2025 · 👤 Maria Inês  
 > 📎 [Material da aula (PDF)](../materiais/aula-06-mecanismos-de-seguranca.pdf)
 
 ## Tipos de Redes

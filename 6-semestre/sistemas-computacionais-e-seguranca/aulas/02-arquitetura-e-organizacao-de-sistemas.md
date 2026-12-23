@@ -1,7 +1,7 @@
 # Arquitetura e Organização de Sistemas Computarizadores
 
 > 🔐 **Sistemas Computacionais e Segurança** · Aula 2 de 9  
-> 📅 26/08/2025 · 👤 Inês Brosso  
+> 📅 26/08/2025 · 👤 Maria Inês  
 > 📎 [Material da aula (PDF)](../materiais/aula-02-arquitetura-e-organizacao-de-sistemas.pdf)
 
 ## Apresentação

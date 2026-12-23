@@ -9,7 +9,7 @@ const REPO = 'https://github.com/luccas03x/Engenharia-de-Software';
 
 let D = [];          // disciplinas
 let BUSCA = null;    // índice de busca (carregado sob demanda)
-let filtro = 0;      // semestre selecionado na tela inicial (0 = todos)
+let filtro = null;   // semestre selecionado na tela inicial (null = todos, 0 = extensão)
 
 /* ---------- capas ---------- */
 const HUE = [280, 25, 330, 140, 200, 260, 170, 350, 45, 300, 0, 215];
@@ -35,6 +35,18 @@ function capa(c, w, h) {
 }
 
 /* ---------- utilidades ---------- */
+const SEMS = () => [...new Set(D.map(c => c.sem))].filter(s => s > 0).sort((a, b) => a - b);
+const temExt = () => D.some(c => c.sem === 0);
+const semNome = s => s ? `${s}º semestre` : 'Extensão';
+const semCurto = c => c.sem ? `${c.sem}º sem · ${c.ano}` : `Extensão · ${c.ano}`;
+function faixaSems() {
+  const s = SEMS(), partes = [];
+  for (let i = 0; i < s.length; i++) {
+    let j = i; while (j + 1 < s.length && s[j + 1] === s[j] + 1) j++;
+    partes.push(j > i ? `do ${s[i]}º ao ${s[j]}º` : `do ${s[i]}º`); i = j;
+  }
+  return partes.join(' e ') + ' semestre';
+}
 const nMats = c => c.aulas.reduce((s, a) => s + a.mats.length, 0);
 const totalAulas = () => D.reduce((s, c) => s + c.aulas.length, 0);
 const totalMats = () => D.reduce((s, c) => s + nMats(c), 0);
@@ -43,8 +55,8 @@ const btnMat = (m, big) => `<a class="btn${big ? ' big' : ''}" href="${esc(m.f)}
 
 /* ---------- barra lateral ---------- */
 function sidebar(ativo) {
-  const sems = [1, 2, 3, 4, 5, 6].map(s =>
-    `<a href="#/semestre/${s}" class="${ativo === 's' + s ? 'on' : ''}">${s}º semestre<span>${D.filter(c => c.sem === s).length}</span></a>`).join('');
+  const sems = [...SEMS(), ...(temExt() ? [0] : [])].map(s =>
+    `<a href="#/semestre/${s}" class="${ativo === 's' + s ? 'on' : ''}">${s ? semNome(s) : '🎓 Extensão'}<span>${D.filter(c => c.sem === s).length}</span></a>`).join('');
   $('#sidebar').innerHTML = `
     <a class="logo" href="#/"><i><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 10 12 5 2 10l10 5 10-5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/><path d="M22 10v6"/></svg></i><div>Anotações<small>Engenharia de Software</small></div></a>
     <nav class="nav">
@@ -65,9 +77,9 @@ function topo(placeholder) {
 
 /* ---------- telas ---------- */
 function telaInicio() {
-  sidebar(filtro ? 's' + filtro : 'home');
-  const lista = D.filter(c => !filtro || c.sem === filtro);
-  const stats = [['📚', D.length, 'Disciplinas'], ['📝', totalAulas(), 'Aulas anotadas'], ['📎', totalMats(), 'Slides e PDFs'], ['📆', 6, 'Semestres']];
+  sidebar(filtro === null ? 'home' : 's' + filtro);
+  const lista = D.filter(c => filtro === null || c.sem === filtro);
+  const stats = [['📚', D.length, 'Disciplinas'], ['📝', totalAulas(), 'Aulas anotadas'], ['📎', totalMats(), 'Slides e PDFs'], ['📆', SEMS().length, 'Semestres']];
   $('#main').innerHTML = topo(`Buscar em ${totalAulas()} aulas, fórmulas, conceitos…`) + `
     <section class="hero">
       <small>ANOTAÇÕES DE AULA</small>
@@ -78,19 +90,20 @@ function telaInicio() {
     <div class="bar">
       <h2>Meus Cursos</h2>
       <div class="chips">
-        <a class="chip ${!filtro ? 'on' : ''}" href="#/">Todos</a>
-        ${[1, 2, 3, 4, 5, 6].map(s => `<a class="chip ${filtro === s ? 'on' : ''}" href="#/semestre/${s}">${s}º</a>`).join('')}
+        <a class="chip ${filtro === null ? 'on' : ''}" href="#/">Todos</a>
+        ${SEMS().map(s => `<a class="chip ${filtro === s ? 'on' : ''}" href="#/semestre/${s}">${s}º</a>`).join('')}
+        ${temExt() ? `<a class="chip ${filtro === 0 ? 'on' : ''}" href="#/semestre/0">Extensão</a>` : ''}
       </div>
     </div>
     <div class="grid">${lista.map(c => {
       const k = capa(c, 340, 118);
       return `<a class="card" href="#/d/${c.slug}">
-        <div class="cover" ${k.style}>${k.svg}<div class="em">${c.emoji}</div><div class="tag">${c.sem}º sem · ${c.ano}</div></div>
+        <div class="cover" ${k.style}>${k.svg}<div class="em">${c.emoji}</div><div class="tag">${semCurto(c)}</div></div>
         <div class="body"><h3>${esc(c.nome)}</h3><div class="prof">👤 ${esc(c.profs)}</div>
         <div class="meta"><span>📝 <b>${c.aulas.length}</b> aulas</span><span>📎 <b>${nMats(c)}</b> materiais</span></div></div>
       </a>`;
     }).join('')}</div>
-    <p class="foot">Anotações pessoais feitas durante as aulas. Os slides e PDFs são dos professores de cada disciplina.</p>`;
+    <p class="foot">Anotações ${faixaSems()}, feitas durante as aulas. Os slides e PDFs são dos professores de cada disciplina.</p>`;
 }
 
 function telaDisciplina(c, soMaterial) {
@@ -99,16 +112,16 @@ function telaDisciplina(c, soMaterial) {
   const aulas = c.aulas.filter(a => !soMaterial || a.mats.length);
   const ini = c.aulas[0], fim = c.aulas[c.aulas.length - 1];
   $('#main').innerHTML = topo(`Buscar em ${c.nome}…`) + `
-    <div class="crumb"><a href="#/">Início</a> › <a href="#/semestre/${c.sem}">${c.sem}º semestre</a> › <b>${esc(c.nome)}</b></div>
+    <div class="crumb"><a href="#/">Início</a> › <a href="#/semestre/${c.sem}">${semNome(c.sem)}</a> › <b>${esc(c.nome)}</b></div>
     <section class="dhead">
-      <div class="dcover" ${k.style}>${k.svg}<div class="em">${c.emoji}</div><div><h1>${esc(c.nome)}</h1><p>${c.sem}º semestre · ${c.ano}</p></div></div>
+      <div class="dcover" ${k.style}>${k.svg}<div class="em">${c.emoji}</div><div><h1>${esc(c.nome)}</h1><p>${c.sem ? semNome(c.sem) : 'Curso de extensão'} · ${c.ano}</p></div></div>
       <div class="dinfo">
         <div><h4>Ementa</h4><p>${esc(c.ementa)}</p></div>
         <div><h4>Informações</h4><div class="kv">
           <span>Professores</span><b>${esc(c.profs)}</b>
           <span>Aulas</span><b>${c.aulas.length}</b>
           <span>Materiais</span><b>${nMats(c)}</b>
-          <span>Período</span><b>${ini.data} – ${fim.data}</b>
+          <span>Período</span><b>${ini.data === fim.data ? ini.data : ini.data + ' – ' + fim.data}</b>
         </div></div>
       </div>
     </section>
@@ -133,7 +146,7 @@ async function telaAula(c, n) {
   const prev = c.aulas.find(x => x.n === n - 1), next = c.aulas.find(x => x.n === n + 1);
   $('#main').innerHTML = topo(`Buscar em ${totalAulas()} aulas…`) + `
     <div class="reader">
-      <div class="crumb"><a href="#/">Início</a> › <a href="#/semestre/${c.sem}">${c.sem}º semestre</a> › <a href="#/d/${c.slug}">${esc(c.nome)}</a> › <b>Aula ${a.n}</b></div>
+      <div class="crumb"><a href="#/">Início</a> › <a href="#/semestre/${c.sem}">${semNome(c.sem)}</a> › <a href="#/d/${c.slug}">${esc(c.nome)}</a> › <b>Aula ${a.n}</b></div>
       <header class="ahead">
         <a class="course" href="#/d/${c.slug}">${c.emoji} ${esc(c.nome)} · Aula ${a.n} de ${c.aulas.length}</a>
         <h1>${esc(a.nome)}</h1>
@@ -160,7 +173,7 @@ function telaMateriais() {
   $('#main').innerHTML = topo(`Buscar em ${totalAulas()} aulas…`) + `
     <div class="bar"><h2>📎 Slides e PDFs dos professores</h2></div>
     ${D.filter(c => nMats(c)).map(c => `<section class="list mat-group">
-      <div class="lh"><h2>${c.emoji} ${esc(c.nome)}</h2><span class="chip">${c.sem}º sem · ${c.ano}</span></div>
+      <div class="lh"><h2>${c.emoji} ${esc(c.nome)}</h2><span class="chip">${semCurto(c)}</span></div>
       ${c.aulas.filter(a => a.mats.length).map(a => `<div class="row go" data-go="#/d/${c.slug}/${a.n}">
         <span class="n">${String(a.n).padStart(2, '0')}</span><span class="t">${esc(a.nome)}</span>
         <span class="d">${a.data}</span><span class="p">${esc(a.prof)}</span>
@@ -254,8 +267,8 @@ function rota() {
   const p = location.hash.replace(/^#\/?/, '').split('/');
   $('#sidebar').classList.remove('open');
   window.scrollTo(0, 0);
-  filtro = 0;
-  if (p[0] === 'semestre') { filtro = +p[1] || 0; return telaInicio(); }
+  filtro = null;
+  if (p[0] === 'semestre') { filtro = Number.isNaN(+p[1]) ? null : +p[1]; return telaInicio(); }
   if (p[0] === 'materiais') return telaMateriais();
   if (p[0] === 'd' && bySlug(p[1])) {
     const c = bySlug(p[1]);

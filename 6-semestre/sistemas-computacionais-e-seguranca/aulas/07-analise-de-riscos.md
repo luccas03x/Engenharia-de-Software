@@ -1,7 +1,7 @@
 # Análise de Riscos
 
 > 🔐 **Sistemas Computacionais e Segurança** · Aula 7 de 9  
-> 📅 30/09/2025 · 👤 Inês Brosso  
+> 📅 30/09/2025 · 👤 Maria Inês  
 > 📎 [Material da aula (PDF)](../materiais/aula-07-analise-de-riscos.pdf)
 
 ## Introdução e Questionamentos

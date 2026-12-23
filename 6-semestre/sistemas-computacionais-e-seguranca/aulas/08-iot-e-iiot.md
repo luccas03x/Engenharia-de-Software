@@ -1,7 +1,7 @@
 # IoT e IIoT
 
 > 🔐 **Sistemas Computacionais e Segurança** · Aula 8 de 9  
-> 📅 07/10/2025 · 👤 Inês Brosso  
+> 📅 07/10/2025 · 👤 Maria Inês  
 > 📎 [Material da aula (PDF)](../materiais/aula-08-iot-e-iiot.pdf)
 
 ## O Conceito de Internet das Coisas (IoT)

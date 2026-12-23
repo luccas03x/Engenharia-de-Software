@@ -1,7 +1,7 @@
 # Sistemas Operacionais
 
 > 🔐 **Sistemas Computacionais e Segurança** · Aula 5 de 9  
-> 📅 16/09/2025 · 👤 Inês Brosso  
+> 📅 16/09/2025 · 👤 Maria Inês  
 > 📎 [Material da aula (PDF)](../materiais/aula-05-sistemas-operacionais.pdf)
 
 ## **Perspectiva Histórica – A Chave Tecnológica**
