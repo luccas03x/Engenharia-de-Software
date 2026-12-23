@@ -9,17 +9,21 @@
 
 ## 📌 Sobre a disciplina
 
-Estado atual da computação quântica: decoerência, correção quântica de erros e tolerância a falhas. A era NISQ e os algoritmos quânticos variacionais (VQE, VQLS e QAOA), quantum annealing e boson sampling. Plataformas físicas e critérios de DiVincenzo. Novos materiais: materiais topológicos, QCAD e quantum autoencoders. Baterias quânticas. Aprendizado de máquina quântico (QSVM, máquinas de Boltzmann e redes neurais quânticas). Supremacia quântica e o experimento Sycamore.
+Gerador de números quânticos aleatórios. Noisy Intermediate-Scale Quantum (NISQ). Estudo de caso da BASF para descoberta de novos polímeros, Bosch, NASA e Airbus e novos materiais. Daimler AG e Volkswagen e o desenvolvimento de baterias de alta performance. BMW e Goldman Sachs: aplicações em Machine Learning sobre processos quânticos. Supremacia quântica.
 
 | | |
 |---|---|
 | 👤 **Professores** | Fernando Mori |
 | 📆 **Período** | Curso de extensão de 2025 |
-| 📝 **Aulas** | 2 |
+| 📝 **Aulas** | 6 |
 
 ## 📚 Aulas
 
 | # | Aula | Data | Professor | Material |
 |---|---|---|---|:-:|
-| 01 | [Apresentação do Curso e a Era NISQ](aulas/01-apresentacao-do-curso-e-a-era-nisq.md) | 11/11/2025 | Fernando Mori | [📄 PDF](materiais/aula-01-apresentacao-do-curso-e-a-era-nisq.pdf) |
-| 02 | [Novos Materiais, Baterias Quânticas, Machine Learning e Supremacia](aulas/02-novos-materiais-baterias-quanticas-machine.md) | 18/11/2025 | Fernando Mori | [📄 PDF](materiais/aula-02-novos-materiais-baterias-quanticas-machine.pdf) |
+| 01 | [Apresentação e Números Aleatórios Quânticos](aulas/01-apresentacao-e-numeros-aleatorios-quanticos.md) | 21/10/2025 | Fernando Mori | — |
+| 02 | [A Era NISQ e os Algoritmos Variacionais](aulas/02-a-era-nisq-e-os-algoritmos-variacionais.md) | 28/10/2025 | Fernando Mori | — |
+| 03 | [Novos Materiais](aulas/03-novos-materiais.md) | 04/11/2025 | Fernando Mori | — |
+| 04 | [Baterias de Alta Performance](aulas/04-baterias-de-alta-performance.md) | 11/11/2025 | Fernando Mori | [📄 PDF](materiais/aula-04-baterias-de-alta-performance.pdf) |
+| 05 | [Machine Learning Quântico](aulas/05-machine-learning-quantico.md) | 18/11/2025 | Fernando Mori | [📄 PDF](materiais/aula-05-machine-learning-quantico.pdf) |
+| 06 | [Supremacia Quântica](aulas/06-supremacia-quantica.md) | 25/11/2025 | Fernando Mori | — |
