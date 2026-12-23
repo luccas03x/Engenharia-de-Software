@@ -1,6 +1,6 @@
 # Novos Materiais
 
-> 🌌 **Aplicações Inovadoras da Computação Quântica** · Aula 3 de 6  
+> 🌌 **Aplicações Inovadoras da Computação Quântica** · Aula 3 de 7  
 > 📅 04/11/2025 · 👤 Fernando Mori
 
 ## **Unidade 2: Novos Materiais**

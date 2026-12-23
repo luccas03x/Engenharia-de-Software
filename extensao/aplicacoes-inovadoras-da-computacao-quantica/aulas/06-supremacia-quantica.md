@@ -1,6 +1,6 @@
 # Supremacia Quântica
 
-> 🌌 **Aplicações Inovadoras da Computação Quântica** · Aula 6 de 6  
+> 🌌 **Aplicações Inovadoras da Computação Quântica** · Aula 6 de 7  
 > 📅 25/11/2025 · 👤 Fernando Mori
 
 ## **Unidade 5: Supremacia Quântica**
@@ -46,4 +46,4 @@
 
 ---
 
-[← Machine Learning Quântico](05-machine-learning-quantico.md) | [📚 Aplicações Inovadoras da Computação Quântica](../README.md)
+[← Machine Learning Quântico](05-machine-learning-quantico.md) | [📚 Aplicações Inovadoras da Computação Quântica](../README.md) | [Relatório: Aplicações Inovadoras da Tecnologia Quântica →](07-relatorio-aplicacoes-inovadoras-da-tecnologia.md)

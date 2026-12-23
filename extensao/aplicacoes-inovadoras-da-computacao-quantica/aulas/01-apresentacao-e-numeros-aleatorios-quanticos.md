@@ -1,6 +1,6 @@
 # Apresentação e Números Aleatórios Quânticos
 
-> 🌌 **Aplicações Inovadoras da Computação Quântica** · Aula 1 de 6  
+> 🌌 **Aplicações Inovadoras da Computação Quântica** · Aula 1 de 7  
 > 📅 21/10/2025 · 👤 Fernando Mori
 
 ## **Sobre o Curso**
