@@ -21,7 +21,8 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 /* ---------- barra lateral ---------- */
 aside { background: var(--panel); border-right: 1px solid var(--line); padding: 22px 16px; position: sticky; top: 0; height: 100vh; overflow-y: auto; }
 .logo { display: flex; gap: 10px; align-items: center; font: 700 16px Poppins, sans-serif; margin-bottom: 26px; padding: 0 6px; }
-.logo i { width: 34px; height: 34px; border-radius: 10px; background: linear-gradient(135deg, #7b2ff7, #ff5fb4); display: grid; place-items: center; font-style: normal; font-size: 14px; }
+.logo small { display: block; font: 500 11px Inter, sans-serif; color: var(--mut); margin-top: 1px; }
+.logo i { flex-shrink: 0; width: 34px; height: 34px; border-radius: 10px; background: linear-gradient(135deg, #7b2ff7, #ff5fb4); display: grid; place-items: center; font-style: normal; font-size: 14px; }
 .nav-t { font-size: 11px; letter-spacing: .12em; color: var(--mut); text-transform: uppercase; margin: 18px 8px 8px; }
 .nav a { display: flex; justify-content: space-between; align-items: center; padding: 8px 10px; border-radius: 8px; color: #d6cce8; font-size: 14px; }
 .nav a:hover { background: var(--panel2); }

@@ -46,7 +46,7 @@ function sidebar(ativo) {
   const sems = [1, 2, 3, 4, 5, 6].map(s =>
     `<a href="#/semestre/${s}" class="${ativo === 's' + s ? 'on' : ''}">${s}º semestre<span>${D.filter(c => c.sem === s).length}</span></a>`).join('');
   $('#sidebar').innerHTML = `
-    <a class="logo" href="#/"><i>ES</i>Anotações</a>
+    <a class="logo" href="#/"><i><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 10 12 5 2 10l10 5 10-5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/><path d="M22 10v6"/></svg></i><div>Anotações<small>Engenharia de Software</small></div></a>
     <nav class="nav">
       <a href="#/" class="${ativo === 'home' ? 'on' : ''}">🏠 Início</a>
       <a href="#/materiais" class="${ativo === 'mat' ? 'on' : ''}">📎 Materiais<span>${totalMats()}</span></a>
@@ -90,7 +90,7 @@ function telaInicio() {
         <div class="meta"><span>📝 <b>${c.aulas.length}</b> aulas</span><span>📎 <b>${nMats(c)}</b> materiais</span></div></div>
       </a>`;
     }).join('')}</div>
-    <p class="foot">Anotações pessoais feitas durante as aulas. Os slides e PDFs são dos professores de cada disciplina.</p>`;
+    <p class="foot">Anotações do 1º ao 6º semestre, feitas durante as aulas. Os slides e PDFs são dos professores de cada disciplina.</p>`;
 }
 
 function telaDisciplina(c, soMaterial) {
