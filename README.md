@@ -13,7 +13,15 @@
 
 ## 📌 Sobre
 
-Este repositório reúne as anotações que eu fiz durante as aulas do curso de **Engenharia de Software** na **Universidade São Judas Tadeu**, de **2023 a 2026**. Elas foram escritas originalmente no Notion e convertidas para Markdown.
+Este repositório reúne as anotações que eu fiz durante as aulas do curso de **Engenharia de Software** na **Universidade São Judas Tadeu**, de **2023 a 2026**.
+
+## 📖 A história
+
+Quando comecei a faculdade, em **2023**, passei a anotar todas as aulas no **Notion**. Com o tempo fui deixando as anotações do meu jeito: organizei as disciplinas por semestre, montei uma página para cada aula, programei e aprendi **KaTeX** para escrever as fórmulas de física e cálculo direito.
+
+Mesmo assim, eu sentia que o Notion era limitado. Sempre tinha alguma coisa que eu queria mudar e não conseguia, seja no visual, na organização ou na forma de navegar entre as aulas.
+
+Agora que **me formei**, resolvi tirar tudo de lá e criar um **site próprio** para juntar todas as minhas anotações em um só lugar e personalizar do meu jeito, sem limites.
 
 Para ler, o melhor caminho é o **[site](https://luccas03x.github.io/Engenharia-de-Software/)**, que tem as disciplinas organizadas por semestre, busca em todas as aulas, fórmulas renderizadas e os slides de cada aula.
 
