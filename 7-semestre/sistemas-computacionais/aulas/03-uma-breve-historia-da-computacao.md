@@ -1,7 +1,7 @@
 # Uma Breve História da Computação
 
 > 💾 **Sistemas Computacionais** · Aula 3 de 8  
-> 📅 27/02/2026 · 👤 Priscila Correa  
+> 📅 27/02/2026 · 👤 Edgard Valderramas  
 > 📎 [Material da aula (PDF)](../materiais/aula-03-uma-breve-historia-da-computacao.pdf)  
 > 📎 [Material da aula (DOCX)](../materiais/aula-03-uma-breve-historia-da-computacao-2.docx)
 
