@@ -93,6 +93,7 @@ function telaInicio() {
       <small>ANOTAÇÕES DE AULA</small>
       <h1>Engenharia de Software</h1>
       <p>Universidade São Judas Tadeu · 2023 – 2026</p>
+      <p class="desc">Área da engenharia e da computação voltada à especificação, ao desenvolvimento e à manutenção de software, com práticas de gerência de projetos que garantem organização, produtividade e qualidade.</p>
     </section>
     <div class="stats">${stats.map(s => `<div class="stat"><div class="ic">${s[0]}</div><div><b>${s[1]}</b><span>${s[2]}</span></div></div>`).join('')}</div>
     <div class="bar">
