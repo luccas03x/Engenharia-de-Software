@@ -11,9 +11,9 @@
 
 ---
 
-## 📌 Sobre
+## 📌 Sobre o projeto
 
-Este repositório reúne as anotações que eu fiz durante as aulas do curso de **Engenharia de Software** na **Universidade São Judas Tadeu**, de **2023 a 2026**.
+Este repositório reúne quase todas as anotações pessoais que eu fiz durante as aulas do curso de **Engenharia de Software** na **Universidade São Judas Tadeu**, de **2023 a 2026**. Eu disse quase todas as anotações porque algumas aulas do último ano (7º e 8º Semestre) eu acabei perdendo.
 
 ## 📖 A história
 
