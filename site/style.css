@@ -184,3 +184,12 @@ a.row:hover, .row.go:hover { background: var(--panel2); }
   .ahead .info .btns { margin-left: 0; }
   .gh { display: none; }
 }
+
+/* certificados */
+.cert .cover { height: auto; aspect-ratio: 1.414; padding: 0; background: #fff; display: block; }
+.cert .cover img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.cert .cbtns { display: flex; gap: 8px; margin-top: 12px; flex-wrap: wrap; }
+.cert .meta { flex-wrap: wrap; }
+.lnk { color: #e9d5ff; }
+.lnk:hover { text-decoration: underline; }
+.cert .cover .tag { top: auto; bottom: 10px; }

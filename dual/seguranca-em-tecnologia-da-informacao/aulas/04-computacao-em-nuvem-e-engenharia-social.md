@@ -1,6 +1,6 @@
 # Computação em Nuvem e Engenharia Social
 
-> 🔐 **Segurança em Tecnologia da Informação** · Aula 4 de 4  
+> 🗝️ **Segurança em Tecnologia da Informação** · Aula 4 de 4  
 > ✅ Concluído em 14/11/2025 · 🏫 Fundação Bradesco (Escola Virtual)
 
 ## **Computação em Nuvem**

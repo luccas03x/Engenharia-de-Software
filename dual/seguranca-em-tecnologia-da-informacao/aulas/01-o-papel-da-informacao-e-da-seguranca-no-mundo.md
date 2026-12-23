@@ -1,6 +1,6 @@
 # O Papel da Informação e da Segurança no Mundo Digital
 
-> 🔐 **Segurança em Tecnologia da Informação** · Aula 1 de 4  
+> 🗝️ **Segurança em Tecnologia da Informação** · Aula 1 de 4  
 > ✅ Concluído em 14/11/2025 · 🏫 Fundação Bradesco (Escola Virtual)
 
 ## **Dinâmica da Era da Informação**

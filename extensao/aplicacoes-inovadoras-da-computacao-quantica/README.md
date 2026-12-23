@@ -1,4 +1,4 @@
-<h1 align="center">⚛️ Aplicações Inovadoras da Computação Quântica</h1>
+<h1 align="center">🌌 Aplicações Inovadoras da Computação Quântica</h1>
 <p align="center"><i>Curso de extensão · 2025</i></p>
 
 <p align="center">

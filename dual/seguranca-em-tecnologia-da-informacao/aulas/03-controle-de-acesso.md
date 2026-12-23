@@ -1,6 +1,6 @@
 # Controle de Acesso
 
-> 🔐 **Segurança em Tecnologia da Informação** · Aula 3 de 4  
+> 🗝️ **Segurança em Tecnologia da Informação** · Aula 3 de 4  
 > ✅ Concluído em 14/11/2025 · 🏫 Fundação Bradesco (Escola Virtual)
 
 ## **Acesso à Informação: Regras e Controle**

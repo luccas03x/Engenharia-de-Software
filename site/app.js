@@ -9,6 +9,7 @@ const REPO = 'https://github.com/luccas03x/Engenharia-de-Software';
 
 let D = [];          // disciplinas
 let BUSCA = null;    // índice de busca (carregado sob demanda)
+let CERT = [];       // certificados dos cursos de extensão e DUAL (site/certificados.json)
 let filtro = null;   // semestre selecionado na tela inicial (null = todos, 0 = extensão, -1 = cursos DUAL)
 
 /* ---------- capas ---------- */
@@ -55,10 +56,13 @@ const totalMats = () => D.reduce((s, c) => s + nMats(c), 0);
 const bySlug = slug => D.find(c => c.slug === slug);
 const btnMat = (m, big) => `<a class="btn${big ? ' big' : ''}" href="${esc(m.f)}" target="_blank" rel="noopener" onclick="event.stopPropagation()">📄 ${m.t}</a>`;
 
+const CERT_TIPOS = [['extensao', 'Extensão'], ['dual', 'Cursos DUAL']];
+const certDe = c => CERT.find(x => x.curso === c.slug);
+
 /* ---------- barra lateral ---------- */
 function sidebar(ativo) {
   const sems = [...SEMS(), ...(temExt() ? [0] : []), ...(temDual() ? [-1] : [])].map(s =>
-    `<a href="#/semestre/${s}" class="${ativo === 's' + s ? 'on' : ''}">${s > 0 ? semNome(s) : s === 0 ? '🎓 Extensão' : '🏅 Cursos DUAL'}<span>${D.filter(c => c.sem === s).length}</span></a>`).join('');
+    `<a href="#/semestre/${s}" class="${ativo === 's' + s ? 'on' : ''}">${semNome(s)}<span>${D.filter(c => c.sem === s).length}</span></a>`).join('');
   $('#sidebar').innerHTML = `
     <a class="logo" href="#/"><i><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 10 12 5 2 10l10 5 10-5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/><path d="M22 10v6"/></svg></i><div>Anotações<small>Engenharia de Software</small></div></a>
     <nav class="nav">
@@ -66,7 +70,9 @@ function sidebar(ativo) {
       <a href="#/materiais" class="${ativo === 'mat' ? 'on' : ''}">📎 Materiais<span>${totalMats()}</span></a>
     </nav>
     <div class="nav-t">Semestres</div>
-    <nav class="nav">${sems}</nav>`;
+    <nav class="nav">${sems}</nav>
+    ${CERT.length ? `<div class="nav-t">Certificados</div>
+    <nav class="nav">${CERT_TIPOS.map(([t, nome]) => `<a href="#/certificados/${t}" class="${ativo === 'c' + t ? 'on' : ''}">${nome}<span>${CERT.filter(x => x.tipo === t).length}</span></a>`).join('')}</nav>` : ''}`;
 }
 
 function topo(placeholder) {
@@ -125,6 +131,7 @@ function telaDisciplina(c, soMaterial) {
           <span>Aulas</span><b>${c.aulas.length}</b>
           <span>Materiais</span><b>${nMats(c)}</b>
           <span>${DUAL(c) ? 'Conclusão' : 'Período'}</span><b>${ini.data === fim.data ? ini.data : ini.data + ' – ' + fim.data}</b>
+          ${certDe(c) ? `<span>Certificado</span><b><a class="lnk" href="${esc(certDe(c).pdf)}" target="_blank" rel="noopener">📄 Ver certificado</a></b>` : ''}
         </div></div>
       </div>
     </section>
@@ -169,6 +176,22 @@ async function telaAula(c, n) {
   } catch (e) {
     $('#md').innerHTML = `<p class="loading">Não foi possível carregar esta aula. <a href="${REPO}/blob/main/${esc(a.f)}">Abrir no GitHub</a></p>`;
   }
+}
+
+function telaCertificados(tipo) {
+  sidebar('c' + (tipo || ''));
+  const lista = CERT.filter(x => !tipo || x.tipo === tipo);
+  $('#main').innerHTML = topo(`Buscar em ${totalAulas()} aulas…`) + `
+    <div class="bar"><h2>Certificados</h2><div class="chips">
+      <a class="chip ${!tipo ? 'on' : ''}" href="#/certificados">Todos</a>
+      ${CERT_TIPOS.map(([t, nome]) => `<a class="chip ${tipo === t ? 'on' : ''}" href="#/certificados/${t}">${nome}</a>`).join('')}
+    </div></div>
+    <div class="grid">${lista.map(x => `<div class="card cert">
+      <a class="cover" href="${esc(x.pdf)}" target="_blank" rel="noopener"><img src="${esc(x.img)}" alt="Certificado: ${esc(x.nome)}" loading="lazy"><div class="tag">${x.tipo === 'dual' ? 'DUAL' : 'Extensão'} · ${x.ano}</div></a>
+      <div class="body"><h3>${esc(x.nome)}</h3><div class="prof">🏫 ${esc(x.inst)}</div>
+        <div class="meta"><span>📅 ${esc(x.periodo.replace('Concluído em ', ''))}</span>${x.carga ? `<span>⏱️ ${esc(x.carga)}</span>` : ''}</div>
+        <div class="cbtns"><a class="btn" href="${esc(x.pdf)}" target="_blank" rel="noopener">📄 PDF</a>${x.curso && bySlug(x.curso) ? `<a class="btn" href="#/d/${x.curso}">📝 Ver anotações</a>` : ''}</div>
+      </div></div>`).join('')}</div>`;
 }
 
 function telaMateriais() {
@@ -273,6 +296,7 @@ function rota() {
   filtro = null;
   if (p[0] === 'semestre') { filtro = Number.isNaN(+p[1]) ? null : +p[1]; return telaInicio(); }
   if (p[0] === 'materiais') return telaMateriais();
+  if (p[0] === 'certificados') return telaCertificados(CERT_TIPOS.some(([t]) => t === p[1]) ? p[1] : null);
   if (p[0] === 'd' && bySlug(p[1])) {
     const c = bySlug(p[1]);
     if (p[2] === 'material') return telaDisciplina(c, true);
@@ -288,5 +312,6 @@ window.addEventListener('hashchange', rota);
 (async () => {
   marked.use(markedKatex({ throwOnError: false, nonStandard: true }));
   D = await (await fetch('site/dados.json')).json();
+  try { CERT = await (await fetch('site/certificados.json')).json(); } catch (e) { CERT = []; }
   rota();
 })();

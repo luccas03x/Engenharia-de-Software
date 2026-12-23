@@ -1,6 +1,6 @@
 # Novos Materiais, Baterias Quânticas, Machine Learning e Supremacia
 
-> ⚛️ **Aplicações Inovadoras da Computação Quântica** · Aula 2 de 2  
+> 🌌 **Aplicações Inovadoras da Computação Quântica** · Aula 2 de 2  
 > 📅 18/11/2025 · 👤 Fernando Mori  
 > 📎 [Material da aula (PDF)](../materiais/aula-02-novos-materiais-baterias-quanticas-machine.pdf)
 

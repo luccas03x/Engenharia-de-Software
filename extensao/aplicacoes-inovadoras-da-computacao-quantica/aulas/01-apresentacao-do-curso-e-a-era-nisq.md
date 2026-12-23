@@ -1,6 +1,6 @@
 # Apresentação do Curso e a Era NISQ
 
-> ⚛️ **Aplicações Inovadoras da Computação Quântica** · Aula 1 de 2  
+> 🌌 **Aplicações Inovadoras da Computação Quântica** · Aula 1 de 2  
 > 📅 11/11/2025 · 👤 Fernando Mori  
 > 📎 [Material da aula (PDF)](../materiais/aula-01-apresentacao-do-curso-e-a-era-nisq.pdf)
 

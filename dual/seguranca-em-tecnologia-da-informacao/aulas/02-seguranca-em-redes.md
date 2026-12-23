@@ -1,6 +1,6 @@
 # Segurança em Redes
 
-> 🔐 **Segurança em Tecnologia da Informação** · Aula 2 de 4  
+> 🗝️ **Segurança em Tecnologia da Informação** · Aula 2 de 4  
 > ✅ Concluído em 14/11/2025 · 🏫 Fundação Bradesco (Escola Virtual)
 
 ## **Importância da Segurança na Internet**

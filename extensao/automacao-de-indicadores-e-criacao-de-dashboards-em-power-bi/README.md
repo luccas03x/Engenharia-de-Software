@@ -1,4 +1,4 @@
-<h1 align="center">📊 Automação de Indicadores e Criação de Dashboards em Power BI</h1>
+<h1 align="center">📈 Automação de Indicadores e Criação de Dashboards em Power BI</h1>
 <p align="center"><i>Curso de extensão · 2024</i></p>
 
 <p align="center">

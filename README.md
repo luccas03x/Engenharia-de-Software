@@ -31,6 +31,7 @@ Para ler, o melhor caminho é o **[site](https://luccas03x.github.io/Engenharia-
 - 🔎 **Busca** em todas as aulas de uma vez
 - 📝 **Leitor de aulas** com fórmulas, imagens e navegação entre aulas
 - 📎 **Slides e PDFs** dos professores ligados a cada aula
+- 📜 **[Certificados](certificados/README.md)** dos cursos de extensão e DUAL
 
 ## 🛠️ Tecnologias
 

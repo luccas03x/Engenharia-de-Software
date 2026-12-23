@@ -1,4 +1,4 @@
-<h1 align="center">🔐 Segurança em Tecnologia da Informação</h1>
+<h1 align="center">🗝️ Segurança em Tecnologia da Informação</h1>
 <p align="center"><i>Curso DUAL · 2025</i></p>
 
 <p align="center">
