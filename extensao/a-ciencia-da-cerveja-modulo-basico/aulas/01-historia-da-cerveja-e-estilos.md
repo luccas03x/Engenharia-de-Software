@@ -1,7 +1,7 @@
 # História da Cerveja e Estilos
 
 > 🍺 **A Ciência da Cerveja: Módulo Básico** · Aula 1 de 5  
-> 📅 30/10/2024 · 👤 Não informado
+> 📅 30/10/2024 · 👤 Gabriel Ferreira
 
 ## **Sobre o Curso**
 

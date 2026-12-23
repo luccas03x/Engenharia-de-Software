@@ -1,7 +1,7 @@
 # O Processo Cervejeiro
 
 > 🍺 **A Ciência da Cerveja: Módulo Básico** · Aula 4 de 5  
-> 📅 27/11/2024 · 👤 Não informado
+> 📅 27/11/2024 · 👤 Gabriel Ferreira
 
 ## **O Processo Cervejeiro**
 

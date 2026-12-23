@@ -1,7 +1,7 @@
 # A Era NISQ e os Algoritmos Variacionais
 
 > 🌌 **Aplicações Inovadoras da Computação Quântica** · Aula 2 de 7  
-> 📅 28/10/2025 · 👤 Fernando Mori
+> 📅 28/10/2025 · 👤 Ricardo Mendes
 
 ## **Onde Estamos: Ruído e Tolerância a Falhas**
 

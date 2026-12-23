@@ -1,7 +1,7 @@
 # Apresentação do Projeto
 
 > 🏗️ **Escritório Modelo de Engenharia** · Aula 1 de 7  
-> 📅 13/08/2024 · 👤 Não informado
+> 📅 13/08/2024 · 👤 Pedro Henrique
 
 ## **Sobre o Projeto**
 

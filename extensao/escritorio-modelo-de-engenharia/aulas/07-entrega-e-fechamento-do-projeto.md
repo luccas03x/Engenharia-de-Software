@@ -1,7 +1,7 @@
 # Entrega e Fechamento do Projeto
 
 > 🏗️ **Escritório Modelo de Engenharia** · Aula 7 de 7  
-> 📅 17/12/2024 · 👤 Não informado
+> 📅 17/12/2024 · 👤 Pedro Henrique
 
 ## **Fechamento do Projeto**
 

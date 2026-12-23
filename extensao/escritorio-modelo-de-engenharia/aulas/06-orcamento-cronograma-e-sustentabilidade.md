@@ -1,7 +1,7 @@
 # Orçamento, Cronograma e Sustentabilidade
 
 > 🏗️ **Escritório Modelo de Engenharia** · Aula 6 de 7  
-> 📅 26/11/2024 · 👤 Não informado
+> 📅 26/11/2024 · 👤 Pedro Henrique
 
 ## **Orçamento**
 

@@ -1,7 +1,7 @@
 # Estrutura e Técnicas Construtivas
 
 > 🏗️ **Escritório Modelo de Engenharia** · Aula 4 de 7  
-> 📅 15/10/2024 · 👤 Não informado
+> 📅 15/10/2024 · 👤 Pedro Henrique
 
 ## **O Papel do Projeto Estrutural**
 

@@ -1,7 +1,7 @@
 # Sabor, Qualidade e Técnicas de Fabricação
 
 > 🍺 **A Ciência da Cerveja: Módulo Básico** · Aula 5 de 5  
-> 📅 04/12/2024 · 👤 Não informado
+> 📅 04/12/2024 · 👤 Gabriel Ferreira
 
 ## **Como a Química Define o Sabor**
 

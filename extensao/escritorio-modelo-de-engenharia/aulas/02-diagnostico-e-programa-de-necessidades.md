@@ -1,7 +1,7 @@
 # Diagnóstico e Programa de Necessidades
 
 > 🏗️ **Escritório Modelo de Engenharia** · Aula 2 de 7  
-> 📅 03/09/2024 · 👤 Não informado
+> 📅 03/09/2024 · 👤 Pedro Henrique
 
 ## **Diagnóstico: Conhecer Antes de Projetar**
 

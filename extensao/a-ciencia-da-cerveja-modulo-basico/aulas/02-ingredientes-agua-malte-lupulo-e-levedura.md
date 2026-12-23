@@ -1,7 +1,7 @@
 # Ingredientes: Água, Malte, Lúpulo e Levedura
 
 > 🍺 **A Ciência da Cerveja: Módulo Básico** · Aula 2 de 5  
-> 📅 06/11/2024 · 👤 Não informado
+> 📅 06/11/2024 · 👤 Gabriel Ferreira
 
 ## **Os 4 Ingredientes**
 

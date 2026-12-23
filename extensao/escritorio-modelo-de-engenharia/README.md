@@ -13,7 +13,7 @@ O projeto Escritório Modelo de Engenharia visa fornecer soluções de engenhari
 
 | | |
 |---|---|
-| 👤 **Professores** | Não informado |
+| 👤 **Professores** | Pedro Henrique |
 | 📆 **Período** | Curso de extensão de 2024 |
 | 📝 **Aulas** | 7 |
 
@@ -21,10 +21,10 @@ O projeto Escritório Modelo de Engenharia visa fornecer soluções de engenhari
 
 | # | Aula | Data | Professor | Material |
 |---|---|---|---|:-:|
-| 01 | [Apresentação do Projeto](aulas/01-apresentacao-do-projeto.md) | 13/08/2024 | Não informado | — |
-| 02 | [Diagnóstico e Programa de Necessidades](aulas/02-diagnostico-e-programa-de-necessidades.md) | 03/09/2024 | Não informado | — |
-| 03 | [Projeto Arquitetônico de Baixo Custo](aulas/03-projeto-arquitetonico-de-baixo-custo.md) | 24/09/2024 | Não informado | — |
-| 04 | [Estrutura e Técnicas Construtivas](aulas/04-estrutura-e-tecnicas-construtivas.md) | 15/10/2024 | Não informado | — |
-| 05 | [Instalações Elétricas e Hidrossanitárias](aulas/05-instalacoes-eletricas-e-hidrossanitarias.md) | 05/11/2024 | Não informado | — |
-| 06 | [Orçamento, Cronograma e Sustentabilidade](aulas/06-orcamento-cronograma-e-sustentabilidade.md) | 26/11/2024 | Não informado | — |
-| 07 | [Entrega e Fechamento do Projeto](aulas/07-entrega-e-fechamento-do-projeto.md) | 17/12/2024 | Não informado | — |
+| 01 | [Apresentação do Projeto](aulas/01-apresentacao-do-projeto.md) | 13/08/2024 | Pedro Henrique | — |
+| 02 | [Diagnóstico e Programa de Necessidades](aulas/02-diagnostico-e-programa-de-necessidades.md) | 03/09/2024 | Pedro Henrique | — |
+| 03 | [Projeto Arquitetônico de Baixo Custo](aulas/03-projeto-arquitetonico-de-baixo-custo.md) | 24/09/2024 | Pedro Henrique | — |
+| 04 | [Estrutura e Técnicas Construtivas](aulas/04-estrutura-e-tecnicas-construtivas.md) | 15/10/2024 | Pedro Henrique | — |
+| 05 | [Instalações Elétricas e Hidrossanitárias](aulas/05-instalacoes-eletricas-e-hidrossanitarias.md) | 05/11/2024 | Pedro Henrique | — |
+| 06 | [Orçamento, Cronograma e Sustentabilidade](aulas/06-orcamento-cronograma-e-sustentabilidade.md) | 26/11/2024 | Pedro Henrique | — |
+| 07 | [Entrega e Fechamento do Projeto](aulas/07-entrega-e-fechamento-do-projeto.md) | 17/12/2024 | Pedro Henrique | — |

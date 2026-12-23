@@ -1,7 +1,7 @@
 # Relatório: Aplicações Inovadoras da Tecnologia Quântica
 
 > 🌌 **Aplicações Inovadoras da Computação Quântica** · Aula 7 de 7  
-> 📅 30/11/2025 · 👤 Fernando Mori  
+> 📅 30/11/2025 · 👤 Ricardo Mendes  
 > 📎 [Material da aula (PDF)](../materiais/aula-07-relatorio-aplicacoes-inovadoras-da.pdf)
 
 ## **A Atividade**

@@ -13,7 +13,7 @@ Este curso básico sobre cerveja oferece uma introdução abrangente ao mundo da
 
 | | |
 |---|---|
-| 👤 **Professores** | Não informado |
+| 👤 **Professores** | Gabriel Ferreira |
 | 📆 **Período** | Curso de extensão de 2024 |
 | 📝 **Aulas** | 5 |
 
@@ -21,8 +21,8 @@ Este curso básico sobre cerveja oferece uma introdução abrangente ao mundo da
 
 | # | Aula | Data | Professor | Material |
 |---|---|---|---|:-:|
-| 01 | [História da Cerveja e Estilos](aulas/01-historia-da-cerveja-e-estilos.md) | 30/10/2024 | Não informado | — |
-| 02 | [Ingredientes: Água, Malte, Lúpulo e Levedura](aulas/02-ingredientes-agua-malte-lupulo-e-levedura.md) | 06/11/2024 | Não informado | — |
-| 03 | [Bioquímica da Cerveja](aulas/03-bioquimica-da-cerveja.md) | 13/11/2024 | Não informado | — |
-| 04 | [O Processo Cervejeiro](aulas/04-o-processo-cervejeiro.md) | 27/11/2024 | Não informado | — |
-| 05 | [Sabor, Qualidade e Técnicas de Fabricação](aulas/05-sabor-qualidade-e-tecnicas-de-fabricacao.md) | 04/12/2024 | Não informado | — |
+| 01 | [História da Cerveja e Estilos](aulas/01-historia-da-cerveja-e-estilos.md) | 30/10/2024 | Gabriel Ferreira | — |
+| 02 | [Ingredientes: Água, Malte, Lúpulo e Levedura](aulas/02-ingredientes-agua-malte-lupulo-e-levedura.md) | 06/11/2024 | Gabriel Ferreira | — |
+| 03 | [Bioquímica da Cerveja](aulas/03-bioquimica-da-cerveja.md) | 13/11/2024 | Gabriel Ferreira | — |
+| 04 | [O Processo Cervejeiro](aulas/04-o-processo-cervejeiro.md) | 27/11/2024 | Gabriel Ferreira | — |
+| 05 | [Sabor, Qualidade e Técnicas de Fabricação](aulas/05-sabor-qualidade-e-tecnicas-de-fabricacao.md) | 04/12/2024 | Gabriel Ferreira | — |

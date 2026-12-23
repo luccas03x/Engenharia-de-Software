@@ -10,7 +10,7 @@ const REPO = 'https://github.com/luccas03x/Engenharia-de-Software';
 let D = [];          // disciplinas
 let BUSCA = null;    // índice de busca (carregado sob demanda)
 let CERT = [];       // certificados dos cursos de extensão e DUAL (site/certificados.json)
-let filtro = null;   // semestre selecionado na tela inicial (null = todos, 0 = extensão, -1 = cursos DUAL)
+let filtro = null;   // semestre selecionado na tela inicial (null = todos, 'bacharelado' = 1º ao 8º, 0 = extensão, -1 = cursos DUAL)
 
 /* ---------- capas ---------- */
 const HUE = [280, 25, 330, 140, 200, 260, 170, 350, 45, 300, 0, 215];
@@ -90,7 +90,7 @@ function topo(placeholder) {
 /* ---------- telas ---------- */
 function telaInicio() {
   sidebar(filtro === null ? 'home' : 's' + filtro);
-  const lista = D.filter(c => filtro === null || c.sem === filtro);
+  const lista = D.filter(c => filtro === null || c.sem === filtro || (filtro === 'bacharelado' && c.sem > 0));
   const stats = [['📚', D.length, 'Disciplinas'], ['📝', totalAulas(), 'Aulas anotadas'], ['📎', totalMats(), 'Slides e PDFs'],
     ['🎓', horas(H_BACHARELADO), 'Bacharelado'], ['🏅', horas(H_EXTENSAO + horasDual()), 'Extensão e DUAL']];
   $('#main').innerHTML = topo(`Buscar em ${totalAulas()} aulas, fórmulas, conceitos…`) + `
@@ -105,6 +105,7 @@ function telaInicio() {
       <h2>Meus Cursos</h2>
       <div class="chips">
         <a class="chip ${filtro === null ? 'on' : ''}" href="#/">Todos</a>
+        <a class="chip ${filtro === 'bacharelado' ? 'on' : ''}" href="#/semestre/bacharelado">Bacharelado</a>
         ${SEMS().map(s => `<a class="chip ${filtro === s ? 'on' : ''}" href="#/semestre/${s}">${s}º</a>`).join('')}
         ${temExt() ? `<a class="chip ${filtro === 0 ? 'on' : ''}" href="#/semestre/0">Extensão</a>` : ''}
         ${temDual() ? `<a class="chip ${filtro === -1 ? 'on' : ''}" href="#/semestre/-1">DUAL</a>` : ''}
@@ -301,7 +302,7 @@ function rota() {
   $('#sidebar').classList.remove('open');
   window.scrollTo(0, 0);
   filtro = null;
-  if (p[0] === 'semestre') { filtro = Number.isNaN(+p[1]) ? null : +p[1]; return telaInicio(); }
+  if (p[0] === 'semestre') { filtro = p[1] === 'bacharelado' ? 'bacharelado' : Number.isNaN(+p[1]) ? null : +p[1]; return telaInicio(); }
   if (p[0] === 'materiais') return telaMateriais();
   if (p[0] === 'certificados') return telaCertificados(CERT_TIPOS.some(([t]) => t === p[1]) ? p[1] : null);
   if (p[0] === 'd' && bySlug(p[1])) {

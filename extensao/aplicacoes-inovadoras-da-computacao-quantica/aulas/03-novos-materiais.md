@@ -1,7 +1,7 @@
 # Novos Materiais
 
 > 🌌 **Aplicações Inovadoras da Computação Quântica** · Aula 3 de 7  
-> 📅 04/11/2025 · 👤 Fernando Mori
+> 📅 04/11/2025 · 👤 Ricardo Mendes
 
 ## **Unidade 2: Novos Materiais**
 

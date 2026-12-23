@@ -1,7 +1,7 @@
 # Baterias de Alta Performance
 
 > 🌌 **Aplicações Inovadoras da Computação Quântica** · Aula 4 de 7  
-> 📅 11/11/2025 · 👤 Fernando Mori  
+> 📅 11/11/2025 · 👤 Ricardo Mendes  
 > 📎 [Material da aula (PDF)](../materiais/aula-04-baterias-de-alta-performance.pdf)
 
 ## **Unidade 3: Baterias de Alta Performance**

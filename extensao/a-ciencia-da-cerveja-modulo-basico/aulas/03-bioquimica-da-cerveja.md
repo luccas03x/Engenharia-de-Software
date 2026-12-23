@@ -1,7 +1,7 @@
 # Bioquímica da Cerveja
 
 > 🍺 **A Ciência da Cerveja: Módulo Básico** · Aula 3 de 5  
-> 📅 13/11/2024 · 👤 Não informado
+> 📅 13/11/2024 · 👤 Gabriel Ferreira
 
 ## **Bioquímica da Cerveja**
 

@@ -1,12 +1,12 @@
 # Apresentação e Números Aleatórios Quânticos
 
 > 🌌 **Aplicações Inovadoras da Computação Quântica** · Aula 1 de 7  
-> 📅 21/10/2025 · 👤 Fernando Mori
+> 📅 21/10/2025 · 👤 Ricardo Mendes
 
 ## **Sobre o Curso**
 
 - Curso de extensão híbrido, com encontros ao vivo às **terças, das 14:00 às 16:30**, de 21/10 a 25/11/2025, mais atividades de **busca ativa** (30h). Carga total de **48 horas**.
-- O foco são as **aplicações** da computação quântica que já são possíveis hoje, com estudos de caso de empresas reais. A base teórica é a apostila do professor (nos materiais da aula 5).
+- O foco são as **aplicações** da computação quântica que já são possíveis hoje, com estudos de caso de empresas reais. A base teórica é a apostila do curso, escrita pelo professor Fernando Mori (nos materiais da aula 5).
 - Assim como nos outros cursos de extensão, teve a atividade de **mapeamento local**, entregue pela plataforma **Dreamshaper** (o passo a passo está nos materiais da aula 4).
 
 ### **Perguntas que o Curso Quer Responder**

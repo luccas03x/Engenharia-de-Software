@@ -1,7 +1,7 @@
 # Machine Learning Quântico
 
 > 🌌 **Aplicações Inovadoras da Computação Quântica** · Aula 5 de 7  
-> 📅 18/11/2025 · 👤 Fernando Mori  
+> 📅 18/11/2025 · 👤 Ricardo Mendes  
 > 📎 [Material da aula (PDF)](../materiais/aula-05-machine-learning-quantico.pdf)
 
 ## **Unidade 4: Aprendizado de Máquina Quântico**

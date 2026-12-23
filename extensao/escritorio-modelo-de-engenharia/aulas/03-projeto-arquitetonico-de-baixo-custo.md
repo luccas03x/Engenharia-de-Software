@@ -1,7 +1,7 @@
 # Projeto Arquitetônico de Baixo Custo
 
 > 🏗️ **Escritório Modelo de Engenharia** · Aula 3 de 7  
-> 📅 24/09/2024 · 👤 Não informado
+> 📅 24/09/2024 · 👤 Pedro Henrique
 
 ## **Projeto Arquitetônico de Baixo Custo**
 

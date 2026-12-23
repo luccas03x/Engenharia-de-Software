@@ -1,7 +1,7 @@
 # Supremacia Quântica
 
 > 🌌 **Aplicações Inovadoras da Computação Quântica** · Aula 6 de 7  
-> 📅 25/11/2025 · 👤 Fernando Mori
+> 📅 25/11/2025 · 👤 Ricardo Mendes
 
 ## **Unidade 5: Supremacia Quântica**
 
