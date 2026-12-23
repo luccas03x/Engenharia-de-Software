@@ -9,7 +9,7 @@ const REPO = 'https://github.com/luccas03x/Engenharia-de-Software';
 
 let D = [];          // disciplinas
 let BUSCA = null;    // índice de busca (carregado sob demanda)
-let filtro = null;   // semestre selecionado na tela inicial (null = todos, 0 = extensão)
+let filtro = null;   // semestre selecionado na tela inicial (null = todos, 0 = extensão, -1 = cursos DUAL)
 
 /* ---------- capas ---------- */
 const HUE = [280, 25, 330, 140, 200, 260, 170, 350, 45, 300, 0, 215];
@@ -37,8 +37,10 @@ function capa(c, w, h) {
 /* ---------- utilidades ---------- */
 const SEMS = () => [...new Set(D.map(c => c.sem))].filter(s => s > 0).sort((a, b) => a - b);
 const temExt = () => D.some(c => c.sem === 0);
-const semNome = s => s ? `${s}º semestre` : 'Extensão';
-const semCurto = c => c.sem ? `${c.sem}º sem · ${c.ano}` : `Extensão · ${c.ano}`;
+const temDual = () => D.some(c => c.sem === -1);
+const DUAL = c => c.sem === -1;   // cursos DUAL: externos, pedidos pelos professores
+const semNome = s => s > 0 ? `${s}º semestre` : s === 0 ? 'Extensão' : 'Cursos DUAL';
+const semCurto = c => c.sem > 0 ? `${c.sem}º sem · ${c.ano}` : c.sem === 0 ? `Extensão · ${c.ano}` : `DUAL · ${c.ano}`;
 function faixaSems() {
   const s = SEMS(), partes = [];
   for (let i = 0; i < s.length; i++) {
@@ -55,8 +57,8 @@ const btnMat = (m, big) => `<a class="btn${big ? ' big' : ''}" href="${esc(m.f)}
 
 /* ---------- barra lateral ---------- */
 function sidebar(ativo) {
-  const sems = [...SEMS(), ...(temExt() ? [0] : [])].map(s =>
-    `<a href="#/semestre/${s}" class="${ativo === 's' + s ? 'on' : ''}">${s ? semNome(s) : '🎓 Extensão'}<span>${D.filter(c => c.sem === s).length}</span></a>`).join('');
+  const sems = [...SEMS(), ...(temExt() ? [0] : []), ...(temDual() ? [-1] : [])].map(s =>
+    `<a href="#/semestre/${s}" class="${ativo === 's' + s ? 'on' : ''}">${s > 0 ? semNome(s) : s === 0 ? '🎓 Extensão' : '🏅 Cursos DUAL'}<span>${D.filter(c => c.sem === s).length}</span></a>`).join('');
   $('#sidebar').innerHTML = `
     <a class="logo" href="#/"><i><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 10 12 5 2 10l10 5 10-5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/><path d="M22 10v6"/></svg></i><div>Anotações<small>Engenharia de Software</small></div></a>
     <nav class="nav">
@@ -93,14 +95,15 @@ function telaInicio() {
         <a class="chip ${filtro === null ? 'on' : ''}" href="#/">Todos</a>
         ${SEMS().map(s => `<a class="chip ${filtro === s ? 'on' : ''}" href="#/semestre/${s}">${s}º</a>`).join('')}
         ${temExt() ? `<a class="chip ${filtro === 0 ? 'on' : ''}" href="#/semestre/0">Extensão</a>` : ''}
+        ${temDual() ? `<a class="chip ${filtro === -1 ? 'on' : ''}" href="#/semestre/-1">DUAL</a>` : ''}
       </div>
     </div>
     <div class="grid">${lista.map(c => {
       const k = capa(c, 340, 118);
       return `<a class="card" href="#/d/${c.slug}">
         <div class="cover" ${k.style}>${k.svg}<div class="em">${c.emoji}</div><div class="tag">${semCurto(c)}</div></div>
-        <div class="body"><h3>${esc(c.nome)}</h3><div class="prof">👤 ${esc(c.profs)}</div>
-        <div class="meta"><span>📝 <b>${c.aulas.length}</b> aulas</span><span>📎 <b>${nMats(c)}</b> materiais</span></div></div>
+        <div class="body"><h3>${esc(c.nome)}</h3><div class="prof">${DUAL(c) ? '🏫' : '👤'} ${esc(c.profs)}</div>
+        <div class="meta"><span>📝 <b>${c.aulas.length}</b> aulas</span>${DUAL(c) ? `<span>✅ Concluído em <b>${c.aulas[0].data}</b></span>` : `<span>📎 <b>${nMats(c)}</b> materiais</span>`}</div></div>
       </a>`;
     }).join('')}</div>
     <p class="foot">Anotações pessoais feitas durante as aulas. Os slides e PDFs são dos professores de cada disciplina.</p>`;
@@ -114,27 +117,27 @@ function telaDisciplina(c, soMaterial) {
   $('#main').innerHTML = topo(`Buscar em ${c.nome}…`) + `
     <div class="crumb"><a href="#/">Início</a> › <a href="#/semestre/${c.sem}">${semNome(c.sem)}</a> › <b>${esc(c.nome)}</b></div>
     <section class="dhead">
-      <div class="dcover" ${k.style}>${k.svg}<div class="em">${c.emoji}</div><div><h1>${esc(c.nome)}</h1><p>${c.sem ? semNome(c.sem) : 'Curso de extensão'} · ${c.ano}</p></div></div>
+      <div class="dcover" ${k.style}>${k.svg}<div class="em">${c.emoji}</div><div><h1>${esc(c.nome)}</h1><p>${c.sem > 0 ? semNome(c.sem) : c.sem === 0 ? 'Curso de extensão' : 'Curso DUAL'} · ${c.ano}</p></div></div>
       <div class="dinfo">
         <div><h4>Ementa</h4><p>${esc(c.ementa)}</p></div>
         <div><h4>Informações</h4><div class="kv">
-          <span>Professores</span><b>${esc(c.profs)}</b>
+          <span>${DUAL(c) ? 'Instituição' : 'Professores'}</span><b>${esc(c.profs)}</b>
           <span>Aulas</span><b>${c.aulas.length}</b>
           <span>Materiais</span><b>${nMats(c)}</b>
-          <span>Período</span><b>${ini.data === fim.data ? ini.data : ini.data + ' – ' + fim.data}</b>
+          <span>${DUAL(c) ? 'Conclusão' : 'Período'}</span><b>${ini.data === fim.data ? ini.data : ini.data + ' – ' + fim.data}</b>
         </div></div>
       </div>
     </section>
     <section class="list">
-      <div class="lh"><h2>Aulas</h2><div class="chips">
+      <div class="lh"><h2>Aulas</h2>${nMats(c) ? `<div class="chips">
         <a class="chip ${!soMaterial ? 'on' : ''}" href="#/d/${c.slug}">Todas</a>
         <a class="chip ${soMaterial ? 'on' : ''}" href="#/d/${c.slug}/material">Com material</a>
-      </div></div>
-      <div class="row hd"><span>#</span><span>Aula</span><span>Data</span><span>Professor</span><span></span></div>
+      </div>` : ''}</div>
+      <div class="row hd"><span>#</span><span>Aula</span><span>${DUAL(c) ? 'Conclusão' : 'Data'}</span><span>${DUAL(c) ? 'Instituição' : 'Professor'}</span><span></span></div>
       ${aulas.map(a => `<div class="row go" data-go="#/d/${c.slug}/${a.n}">
         <span class="n">${String(a.n).padStart(2, '0')}</span><span class="t">${esc(a.nome)}</span>
         <span class="d">${a.data}</span><span class="p" title="${esc(a.prof)}">${esc(a.prof)}</span>
-        <span class="b">${a.mats.length ? a.mats.map(m => btnMat(m)).join('') : '<span class="btn off">sem material</span>'}</span>
+        <span class="b">${a.mats.length ? a.mats.map(m => btnMat(m)).join('') : DUAL(c) ? '' : '<span class="btn off">sem material</span>'}</span>
       </div>`).join('')}
     </section>`;
 }
@@ -150,7 +153,7 @@ async function telaAula(c, n) {
       <header class="ahead">
         <a class="course" href="#/d/${c.slug}">${c.emoji} ${esc(c.nome)} · Aula ${a.n} de ${c.aulas.length}</a>
         <h1>${esc(a.nome)}</h1>
-        <div class="info"><span>📅 ${a.data}</span><span>👤 ${esc(a.prof)}</span>
+        <div class="info"><span>${DUAL(c) ? '✅ Concluído em' : '📅'} ${a.data}</span><span>${DUAL(c) ? '🏫' : '👤'} ${esc(a.prof)}</span>
           <span class="btns">${a.mats.map(m => btnMat(m, true)).join('')}<a class="btn big" href="${REPO}/blob/main/${esc(a.f)}" target="_blank" rel="noopener">${GH_ICON} Ver no GitHub</a></span>
         </div>
       </header>

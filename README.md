@@ -42,5 +42,6 @@ Para ler, o melhor caminho é o **[site](https://luccas03x.github.io/Engenharia-
 ## ⚠️ Observações
 
 - O repositório reúne as anotações do **1º ao 8º semestre**.
+- Também inclui **cursos de extensão** da faculdade e **cursos DUAL**: cursos externos (Cisco Networking Academy e Fundação Bradesco) que os professores pediram para fazer e que valeram nota.
 - São **anotações pessoais**, feitas durante as aulas. Podem ter erros ou simplificações.
 - Os **slides e PDFs** de cada aula foram feitos pelos professores das disciplinas e estão aqui só como material de consulta.
