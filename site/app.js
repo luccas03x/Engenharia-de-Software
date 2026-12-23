@@ -29,7 +29,7 @@ function capaSvg(i, w, h) {
 }
 // Se existir uma imagem em assets/capas/<slug>.jpg (campo "capa" no dados.json), ela é usada no lugar da capa gerada.
 function capa(c, w, h) {
-  const i = D.indexOf(c);
+  const i = c.cor ?? D.indexOf(c);
   if (c.capa) return { style: `style="background-image:linear-gradient(180deg,rgba(15,10,26,.05),rgba(15,10,26,.55)),url('${c.capa}')"`, svg: '' };
   return { style: '', svg: capaSvg(i, w, h) };
 }
