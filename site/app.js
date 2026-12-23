@@ -90,7 +90,7 @@ function telaInicio() {
         <div class="meta"><span>📝 <b>${c.aulas.length}</b> aulas</span><span>📎 <b>${nMats(c)}</b> materiais</span></div></div>
       </a>`;
     }).join('')}</div>
-    <p class="foot">Anotações do 1º ao 6º semestre, feitas durante as aulas. Os slides e PDFs são dos professores de cada disciplina.</p>`;
+    <p class="foot">Anotações pessoais feitas durante as aulas. Os slides e PDFs são dos professores de cada disciplina.</p>`;
 }
 
 function telaDisciplina(c, soMaterial) {
