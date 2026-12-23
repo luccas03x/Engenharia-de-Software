@@ -2,7 +2,7 @@
 <p align="center"><i>Minhas anotações de aula do curso de Engenharia de Software da Universidade São Judas Tadeu</i></p>
 
 <p align="center">
-  <img src="assets/banner.png" alt="Banner: Engenharia de Software, anotações de aula, Universidade São Judas Tadeu, 2023 a 2025" width="100%">
+  <img src="assets/banner.png" alt="Banner: Engenharia de Software, anotações de aula, Universidade São Judas Tadeu, 2023 a 2026" width="100%">
 </p>
 
 <p align="center">
@@ -13,7 +13,7 @@
 
 ## 📌 Sobre
 
-Este repositório reúne as anotações que eu fiz durante as aulas do curso de **Engenharia de Software** na **Universidade São Judas Tadeu**, de **2023 a 2025**. Elas foram escritas originalmente no Notion e convertidas para Markdown.
+Este repositório reúne as anotações que eu fiz durante as aulas do curso de **Engenharia de Software** na **Universidade São Judas Tadeu**, de **2023 a 2026**. Elas foram escritas originalmente no Notion e convertidas para Markdown.
 
 Para ler, o melhor caminho é o **[site](https://luccas03x.github.io/Engenharia-de-Software/)**, que tem as disciplinas organizadas por semestre, busca em todas as aulas, fórmulas renderizadas e os slides de cada aula.
 

@@ -4,6 +4,7 @@
 const $ = (s, el = document) => el.querySelector(s);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const norm = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+const GH_ICON = '<svg class="gh-ic" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>';
 const REPO = 'https://github.com/luccas03x/Engenharia-de-Software';
 
 let D = [];          // disciplinas
@@ -57,7 +58,7 @@ function sidebar(ativo) {
 function topo(placeholder) {
   return `<div class="top">
     <label class="search">🔎 <input id="q" type="search" autocomplete="off" placeholder="${esc(placeholder)}"><kbd>/</kbd></label>
-    <a class="gh" href="${REPO}" target="_blank" rel="noopener">⭐ GitHub</a>
+    <a class="gh" href="${REPO}" target="_blank" rel="noopener">${GH_ICON} GitHub</a>
     <div class="results" id="results" hidden></div>
   </div>`;
 }
@@ -71,7 +72,7 @@ function telaInicio() {
     <section class="hero">
       <small>ANOTAÇÕES DE AULA</small>
       <h1>Engenharia de Software</h1>
-      <p>Universidade São Judas Tadeu · 2023 – 2025</p>
+      <p>Universidade São Judas Tadeu · 2023 – 2026</p>
     </section>
     <div class="stats">${stats.map(s => `<div class="stat"><div class="ic">${s[0]}</div><div><b>${s[1]}</b><span>${s[2]}</span></div></div>`).join('')}</div>
     <div class="bar">
@@ -117,11 +118,11 @@ function telaDisciplina(c, soMaterial) {
         <a class="chip ${soMaterial ? 'on' : ''}" href="#/d/${c.slug}/material">Com material</a>
       </div></div>
       <div class="row hd"><span>#</span><span>Aula</span><span>Data</span><span>Professor</span><span></span></div>
-      ${aulas.map(a => `<a class="row" href="#/d/${c.slug}/${a.n}">
+      ${aulas.map(a => `<div class="row go" data-go="#/d/${c.slug}/${a.n}">
         <span class="n">${String(a.n).padStart(2, '0')}</span><span class="t">${esc(a.nome)}</span>
         <span class="d">${a.data}</span><span class="p">${esc(a.prof)}</span>
         <span class="b">${a.mats.length ? a.mats.map(m => btnMat(m)).join('') : '<span class="btn off">sem material</span>'}</span>
-      </a>`).join('')}
+      </div>`).join('')}
     </section>`;
 }
 
@@ -137,7 +138,7 @@ async function telaAula(c, n) {
         <a class="course" href="#/d/${c.slug}">${c.emoji} ${esc(c.nome)} · Aula ${a.n} de ${c.aulas.length}</a>
         <h1>${esc(a.nome)}</h1>
         <div class="info"><span>📅 ${a.data}</span><span>👤 ${esc(a.prof)}</span>
-          <span class="btns">${a.mats.map(m => btnMat(m, true)).join('')}<a class="btn big" href="${REPO}/blob/main/${esc(a.f)}" target="_blank" rel="noopener">⌥ Ver no GitHub</a></span>
+          <span class="btns">${a.mats.map(m => btnMat(m, true)).join('')}<a class="btn big" href="${REPO}/blob/main/${esc(a.f)}" target="_blank" rel="noopener">${GH_ICON} Ver no GitHub</a></span>
         </div>
       </header>
       <article class="md" id="md"><p class="loading">Carregando anotação…</p></article>
@@ -160,10 +161,10 @@ function telaMateriais() {
     <div class="bar"><h2>📎 Slides e PDFs dos professores</h2></div>
     ${D.filter(c => nMats(c)).map(c => `<section class="list mat-group">
       <div class="lh"><h2>${c.emoji} ${esc(c.nome)}</h2><span class="chip">${c.sem}º sem · ${c.ano}</span></div>
-      ${c.aulas.filter(a => a.mats.length).map(a => `<a class="row" href="#/d/${c.slug}/${a.n}">
+      ${c.aulas.filter(a => a.mats.length).map(a => `<div class="row go" data-go="#/d/${c.slug}/${a.n}">
         <span class="n">${String(a.n).padStart(2, '0')}</span><span class="t">${esc(a.nome)}</span>
         <span class="d">${a.data}</span><span class="p">${esc(a.prof)}</span>
-        <span class="b">${a.mats.map(m => btnMat(m)).join('')}</span></a>`).join('')}
+        <span class="b">${a.mats.map(m => btnMat(m)).join('')}</span></div>`).join('')}
     </section>`).join('')}`;
 }
 
@@ -241,6 +242,10 @@ document.addEventListener('keydown', e => {
   if (e.key === '/' && document.activeElement?.id !== 'q') { e.preventDefault(); $('#q')?.focus(); }
   if (e.key === 'Escape') { const r = $('#results'); if (r) r.hidden = true; }
   if (e.key === 'Enter' && document.activeElement?.id === 'q') { const s = $('#results a.sel'); if (s) location.hash = s.getAttribute('href'); }
+});
+document.addEventListener('click', e => {
+  const go = e.target.closest('[data-go]');
+  if (go && !e.target.closest('a')) location.hash = go.dataset.go;
 });
 document.addEventListener('click', e => { const r = $('#results'); if (r && !e.target.closest('.top')) r.hidden = true; });
 
