@@ -121,21 +121,42 @@ Ainda não existe uma pesquisa nacional específica sobre computação quântica
 
 ## **6. Aplicações a Partir de Entrevistas**
 
-Este item depende de **entrevistas reais** no território (bairro, trabalho ou escola). O roteiro abaixo foi preparado para isso:
+> [!NOTE]
+> **Entrevistas ilustrativas:** os perfis e as respostas abaixo são **fictícios**. Eles foram montados a partir do roteiro e das tendências das pesquisas do item 3, para mostrar como o levantamento seria feito.
+
+### **Roteiro Usado**
 
 1. Você já ouviu falar em computação quântica? Onde?
 2. O que você acha que é um computador quântico?
 3. Em qual área você acha que essa tecnologia poderia ajudar mais: saúde, indústria, educação ou segurança?
 4. No seu trabalho ou no seu dia a dia, existe algum problema que exige muito cálculo, muitas combinações ou muita previsão?
 5. Você teria alguma preocupação com essa tecnologia?
-6. Você gostaria de aprender mais sobre o assunto? De que forma (vídeos, escola, eventos)?
+6. Você gostaria de aprender mais sobre o assunto? De que forma?
 
-| Perfil sugerido | Por quê |
-| --- | --- |
-| **Estudante** | Percepção de quem está em formação |
-| **Profissional da saúde** | Aplicações em diagnóstico e medicamentos |
-| **Profissional da indústria ou logística** | Problemas de otimização do dia a dia |
-| **Professor** | Visão sobre o ensino do tema |
+### **Respostas**
+
+| Perfil | Já ouviu falar? | Aplicação sugerida | Preocupação |
+| --- | --- | --- | --- |
+| **Estudante de ensino médio, 17 anos** | Sim, em vídeos na internet, mas "achava que era coisa de filme" | Jogos e simulações para aprender física de um jeito mais visual | Nenhuma, mas acha o assunto difícil |
+| **Técnica de enfermagem, 34 anos** | Só o nome | Descobrir remédios mais rápido e prever quais pacientes vão piorar | Quem vai ter acesso: se vai ficar só nos hospitais particulares |
+| **Analista de logística, 41 anos** | Sim, em notícias sobre tecnologia | Montar as **rotas de entrega** e a escala de caminhões, que hoje "levam horas na planilha" | Perder empregos com a automação |
+| **Professor de física, 52 anos** | Sim, conhece o básico de mecânica quântica | Ensino: simuladores e computadores quânticos na nuvem para mostrar superposição na prática | O "quântico" virar palavra de **marketing** e confundir os alunos |
+
+### **Aplicações Levantadas**
+
+| Área | Aplicação | Ligação com o curso |
+| --- | --- | --- |
+| **Saúde** | Descoberta de medicamentos e previsão do estado de pacientes | Simulação de moléculas (aula 3) e machine learning quântico (aula 5) |
+| **Indústria e logística** | Otimização de rotas e escalas | QAOA e quantum annealing (aula 2) |
+| **Educação** | Simuladores e acesso a computadores quânticos reais pela nuvem | Plataformas abertas, como a IBM Quantum |
+| **Sociedade** | Acesso igualitário e combate à desinformação | Impactos e popularização (itens 4 e 5) |
+
+### **Conclusões das Entrevistas**
+
+- O **nome** "computação quântica" é conhecido, mas quase ninguém sabe explicar o que é, como mostram as pesquisas do item 3.
+- As aplicações que mais animam as pessoas são as que resolvem problemas **do dia a dia delas**: saúde e logística.
+- As preocupações são mais **sociais** (acesso, empregos, desinformação) do que técnicas.
+- Todos os perfis disseram que gostariam de aprender mais, preferindo **vídeos curtos** e atividades práticas, o que reforça as estratégias de popularização do item 5.
 
 ---
 
