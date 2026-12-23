@@ -15,6 +15,7 @@ Curso da Cisco Networking Academy sobre hacking ético e testes de invasão (pen
 |---|---|
 | 🏫 **Instituição** | Cisco Networking Academy |
 | ✅ **Conclusão** | 25/11/2025 |
+| ⏱️ **Carga horária** | 70 horas |
 | 📝 **Aulas** | 10 |
 
 ## 📚 Aulas

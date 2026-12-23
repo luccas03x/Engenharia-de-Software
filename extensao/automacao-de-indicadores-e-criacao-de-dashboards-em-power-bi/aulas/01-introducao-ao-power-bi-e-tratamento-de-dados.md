@@ -1,6 +1,6 @@
 # Introdução ao Power BI e Tratamento de Dados
 
-> 📈 **Automação de Indicadores e Criação de Dashboards em Power BI** · Aula 1 de 2  
+> 📈 **Automação de Indicadores e Criação de Dashboards em Power BI** · Aula 1 de 4  
 > 📅 30/10/2024 · 👤 Alexandre Iartelli  
 > 📎 [Material da aula (PPTX)](../materiais/aula-01-introducao-ao-power-bi-e-tratamento-de-dados.pptx)  
 > 📎 [Material da aula (XLSX)](../materiais/aula-01-introducao-ao-power-bi-e-tratamento-de-dados-2.xlsx)  

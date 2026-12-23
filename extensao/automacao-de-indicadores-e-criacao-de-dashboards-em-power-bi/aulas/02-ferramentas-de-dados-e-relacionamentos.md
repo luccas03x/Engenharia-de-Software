@@ -1,6 +1,6 @@
 # Ferramentas de Dados e Relacionamentos
 
-> 📈 **Automação de Indicadores e Criação de Dashboards em Power BI** · Aula 2 de 2  
+> 📈 **Automação de Indicadores e Criação de Dashboards em Power BI** · Aula 2 de 4  
 > 📅 06/11/2024 · 👤 Alexandre Iartelli  
 > 📎 [Material da aula (PPTX)](../materiais/aula-02-ferramentas-de-dados-e-relacionamentos.pptx)  
 > 📎 [Material da aula (XLSX)](../materiais/aula-02-ferramentas-de-dados-e-relacionamentos-2.xlsx)  
@@ -115,4 +115,4 @@ BaseNivel ──(COD Nível)── BaseCargos ──(Cargo)── BaseFuncionari
 
 ---
 
-[← Introdução ao Power BI e Tratamento de Dados](01-introducao-ao-power-bi-e-tratamento-de-dados.md) | [📚 Automação de Indicadores e Criação de Dashboards em Power BI](../README.md)
+[← Introdução ao Power BI e Tratamento de Dados](01-introducao-ao-power-bi-e-tratamento-de-dados.md) | [📚 Automação de Indicadores e Criação de Dashboards em Power BI](../README.md) | [Medidas e Cálculos com DAX →](03-medidas-e-calculos-com-dax.md)

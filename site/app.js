@@ -129,6 +129,7 @@ function telaDisciplina(c, soMaterial) {
         <div><h4>Ementa</h4><p>${esc(c.ementa)}</p></div>
         <div><h4>Informações</h4><div class="kv">
           <span>${DUAL(c) ? 'Instituição' : 'Professores'}</span><b>${esc(c.profs)}</b>
+          ${c.carga ? `<span>Carga horária</span><b>${esc(c.carga)}</b>` : ''}
           <span>Aulas</span><b>${c.aulas.length}</b>
           <span>Materiais</span><b>${nMats(c)}</b>
           <span>${DUAL(c) ? 'Conclusão' : 'Período'}</span><b>${ini.data === fim.data ? ini.data : ini.data + ' – ' + fim.data}</b>

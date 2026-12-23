@@ -20,7 +20,7 @@
 
 | Curso | Instituição | Período | Carga horária | Certificado |
 |---|---|---|---|:-:|
-| Introdução à Cibersegurança | Cisco Networking Academy | 13/11/2025 | — | [📄 PDF](introducao-a-ciberseguranca.pdf) |
+| Introdução à Cibersegurança | Cisco Networking Academy | 13/11/2025 | 6 horas | [📄 PDF](introducao-a-ciberseguranca.pdf) |
 | Segurança em Tecnologia da Informação | Fundação Bradesco (Escola Virtual) | 14/11/2025 | 12 horas | [📄 PDF](seguranca-em-tecnologia-da-informacao.pdf) |
-| Hacker Ético | Cisco Networking Academy | 25/11/2025 | — | [📄 PDF](hacker-etico.pdf) |
-| Conceitos Básicos de Redes | Cisco Networking Academy | 27/11/2025 | — | [📄 PDF](conceitos-basicos-de-redes.pdf) |
+| Hacker Ético | Cisco Networking Academy | 25/11/2025 | 70 horas | [📄 PDF](hacker-etico.pdf) |
+| Conceitos Básicos de Redes | Cisco Networking Academy | 27/11/2025 | 22 horas | [📄 PDF](conceitos-basicos-de-redes.pdf) |

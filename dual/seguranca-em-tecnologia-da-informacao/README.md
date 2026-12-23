@@ -15,6 +15,7 @@ Curso de 12 horas da Escola Virtual da Fundação Bradesco sobre os fundamentos 
 |---|---|
 | 🏫 **Instituição** | Fundação Bradesco (Escola Virtual) |
 | ✅ **Conclusão** | 14/11/2025 |
+| ⏱️ **Carga horária** | 12 horas |
 | 📝 **Aulas** | 4 |
 
 ## 📚 Aulas

@@ -15,6 +15,7 @@ Curso da Cisco Networking Academy sobre os fundamentos da cibersegurança: ident
 |---|---|
 | 🏫 **Instituição** | Cisco Networking Academy |
 | ✅ **Conclusão** | 13/11/2025 |
+| ⏱️ **Carga horária** | 6 horas |
 | 📝 **Aulas** | 5 |
 
 ## 📚 Aulas

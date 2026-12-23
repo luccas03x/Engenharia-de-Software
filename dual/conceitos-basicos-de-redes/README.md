@@ -15,6 +15,7 @@ Curso da Cisco Networking Academy sobre os fundamentos de redes de computadores:
 |---|---|
 | 🏫 **Instituição** | Cisco Networking Academy |
 | ✅ **Conclusão** | 27/11/2025 |
+| ⏱️ **Carga horária** | 22 horas |
 | 📝 **Aulas** | 5 |
 
 ## 📚 Aulas
