@@ -21,8 +21,8 @@ Fundamentos de redes de computadores e comunicação de dados. Componentes de um
 
 | # | Aula | Data | Professor | Material |
 |---|---|---|---|:-:|
-| 01 | [Introdução ao Packet Tracer](aulas/01-introducao-ao-packet-tracer.md) | 17/08/2026 | José Carmino, Maria Inês | [📄 PKA](materiais/aula-01-introducao-ao-packet-tracer.pka) |
-| 02 | [Representação de Redes](aulas/02-representacao-de-redes.md) | 31/08/2026 | José Carmino, Maria Inês | [📄 PKA](materiais/aula-02-representacao-de-redes.pka) |
-| 03 | [Navegando no Cisco IOS](aulas/03-navegando-no-cisco-ios.md) | 14/09/2026 | José Carmino, Maria Inês | [📄 PKA](materiais/aula-03-navegando-no-cisco-ios.pka) |
-| 04 | [Configurações Iniciais do Switch](aulas/04-configuracoes-iniciais-do-switch.md) | 28/09/2026 | José Carmino, Maria Inês | [📄 PKA](materiais/aula-04-configuracoes-iniciais-do-switch.pka) |
-| 05 | [Implementando a Conectividade Básica](aulas/05-implementando-a-conectividade-basica.md) | 12/10/2026 | José Carmino, Maria Inês | [📄 PKA](materiais/aula-05-implementando-a-conectividade-basica.pka) |
+| 01 | [Introdução ao Packet Tracer](aulas/01-introducao-ao-packet-tracer.md) | 17/08/2026 | José Carmino | [📄 PKA](materiais/aula-01-introducao-ao-packet-tracer.pka) |
+| 02 | [Representação de Redes](aulas/02-representacao-de-redes.md) | 31/08/2026 | Maria Inês | [📄 PKA](materiais/aula-02-representacao-de-redes.pka) |
+| 03 | [Navegando no Cisco IOS](aulas/03-navegando-no-cisco-ios.md) | 14/09/2026 | José Carmino | [📄 PKA](materiais/aula-03-navegando-no-cisco-ios.pka) |
+| 04 | [Configurações Iniciais do Switch](aulas/04-configuracoes-iniciais-do-switch.md) | 28/09/2026 | Maria Inês | [📄 PKA](materiais/aula-04-configuracoes-iniciais-do-switch.pka) |
+| 05 | [Implementando a Conectividade Básica](aulas/05-implementando-a-conectividade-basica.md) | 12/10/2026 | José Carmino | [📄 PKA](materiais/aula-05-implementando-a-conectividade-basica.pka) |

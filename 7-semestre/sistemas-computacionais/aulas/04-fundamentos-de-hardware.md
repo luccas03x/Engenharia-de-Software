@@ -1,7 +1,7 @@
 # Fundamentos de Hardware
 
 > 💾 **Sistemas Computacionais** · Aula 4 de 8  
-> 📅 06/03/2026 · 👤 Priscila Correa, Edgard Luiz  
+> 📅 06/03/2026 · 👤 Edgard Valderramas  
 > 📎 [Material da aula (PDF)](../materiais/aula-04-fundamentos-de-hardware.pdf)
 
 ## **Componentes de um Computador**

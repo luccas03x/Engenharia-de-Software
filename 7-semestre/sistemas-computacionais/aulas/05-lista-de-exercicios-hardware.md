@@ -1,7 +1,7 @@
 # Lista de Exercícios: Hardware
 
 > 💾 **Sistemas Computacionais** · Aula 5 de 8  
-> 📅 20/03/2026 · 👤 Priscila Correa, Edgard Luiz  
+> 📅 20/03/2026 · 👤 Priscila Correa  
 > 📎 [Material da aula (PDF)](../materiais/aula-05-lista-de-exercicios-hardware.pdf)
 
 ## **Lista de Exercícios: Hardware**

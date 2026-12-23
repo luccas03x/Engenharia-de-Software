@@ -1,7 +1,7 @@
 # Representação de Redes
 
 > 🌐 **Sistemas de Comunicação e Redes** · Aula 2 de 5  
-> 📅 31/08/2026 · 👤 José Carmino, Maria Inês  
+> 📅 31/08/2026 · 👤 Maria Inês  
 > 📎 [Material da aula (PKA)](../materiais/aula-02-representacao-de-redes.pka)
 
 ## **Componentes de uma Rede**

@@ -1,7 +1,7 @@
 # Navegando no Cisco IOS
 
 > 🌐 **Sistemas de Comunicação e Redes** · Aula 3 de 5  
-> 📅 14/09/2026 · 👤 José Carmino, Maria Inês  
+> 📅 14/09/2026 · 👤 José Carmino  
 > 📎 [Material da aula (PKA)](../materiais/aula-03-navegando-no-cisco-ios.pka)
 
 ## **O que é o Cisco IOS**

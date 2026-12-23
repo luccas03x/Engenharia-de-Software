@@ -1,7 +1,7 @@
 # Implementando a Conectividade Básica
 
 > 🌐 **Sistemas de Comunicação e Redes** · Aula 5 de 5  
-> 📅 12/10/2026 · 👤 José Carmino, Maria Inês  
+> 📅 12/10/2026 · 👤 José Carmino  
 > 📎 [Material da aula (PKA)](../materiais/aula-05-implementando-a-conectividade-basica.pka)
 
 ## **Endereçamento IP**

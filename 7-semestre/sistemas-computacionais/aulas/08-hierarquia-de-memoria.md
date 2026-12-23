@@ -1,7 +1,7 @@
 # Hierarquia de Memória
 
 > 💾 **Sistemas Computacionais** · Aula 8 de 8  
-> 📅 24/04/2026 · 👤 Priscila Correa, Edgard Luiz  
+> 📅 24/04/2026 · 👤 Edgard Valderramas  
 > 📎 [Material da aula (PDF)](../materiais/aula-08-hierarquia-de-memoria.pdf)
 
 ## **O Problema da Memória**

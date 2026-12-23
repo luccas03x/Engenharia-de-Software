@@ -1,7 +1,7 @@
 # Introdução à Interação Humano-Computador
 
 > 📱 **Usabilidade, Desenvolvimento Web, Mobile e Jogos** · Aula 1 de 2  
-> 📅 10/08/2026 · 👤 Fabio Tadeu, Nelson Augusto  
+> 📅 10/08/2026 · 👤 Fabio Tadeu  
 > 📎 [Material da aula (MD)](../materiais/aula-01-introducao-a-interacao-humano-computador.md)
 
 ## **O que é Interação Humano-Computador (IHC)**

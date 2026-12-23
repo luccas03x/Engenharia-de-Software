@@ -21,5 +21,5 @@ Interação Humano-Computador (IHC): conceitos, tipos de interface e qualidades 
 
 | # | Aula | Data | Professor | Material |
 |---|---|---|---|:-:|
-| 01 | [Introdução à Interação Humano-Computador](aulas/01-introducao-a-interacao-humano-computador.md) | 10/08/2026 | Fabio Tadeu, Nelson Augusto | [📄 MD](materiais/aula-01-introducao-a-interacao-humano-computador.md) |
-| 02 | [Carrinho de E-commerce com Flask e SQLite](aulas/02-carrinho-de-e-commerce-com-flask-e-sqlite.md) | 05/10/2026 | Fabio Tadeu, Nelson Augusto | [📄 PDF](materiais/aula-02-carrinho-de-e-commerce-com-flask-e-sqlite.pdf) |
+| 01 | [Introdução à Interação Humano-Computador](aulas/01-introducao-a-interacao-humano-computador.md) | 10/08/2026 | Fabio Tadeu | [📄 MD](materiais/aula-01-introducao-a-interacao-humano-computador.md) |
+| 02 | [Carrinho de E-commerce com Flask e SQLite](aulas/02-carrinho-de-e-commerce-com-flask-e-sqlite.md) | 05/10/2026 | Nelson Augusto | [📄 PDF](materiais/aula-02-carrinho-de-e-commerce-com-flask-e-sqlite.pdf) |

@@ -1,7 +1,7 @@
 # Árvores de Decisão
 
 > 💾 **Sistemas Computacionais** · Aula 7 de 8  
-> 📅 17/04/2026 · 👤 Priscila Correa, Edgard Luiz  
+> 📅 17/04/2026 · 👤 Priscila Correa  
 > 📎 [Material da aula (PDF)](../materiais/aula-07-arvores-de-decisao.pdf)
 
 ## **Correção da Lista: Aprendizagem de Máquina**

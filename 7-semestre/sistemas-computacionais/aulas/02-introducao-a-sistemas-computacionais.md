@@ -1,7 +1,7 @@
 # Introdução a Sistemas Computacionais
 
 > 💾 **Sistemas Computacionais** · Aula 2 de 8  
-> 📅 20/02/2026 · 👤 Priscila Correa, Edgard Luiz  
+> 📅 20/02/2026 · 👤 Edgard Valderramas  
 > 📎 [Material da aula (PDF)](../materiais/aula-02-introducao-a-sistemas-computacionais.pdf)
 
 ## **A Era da Informação**

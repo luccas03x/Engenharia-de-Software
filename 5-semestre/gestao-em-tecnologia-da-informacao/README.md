@@ -13,7 +13,7 @@ Introdução à gestão em Engenharia de Software. Estratégia e governança em 
 
 | | |
 |---|---|
-| 👤 **Professores** | Edgard Luiz, Maria Inês |
+| 👤 **Professores** | Edgard Valderramas, Maria Inês |
 | 📆 **Período** | 5º semestre de 2025 |
 | 📝 **Aulas** | 15 |
 

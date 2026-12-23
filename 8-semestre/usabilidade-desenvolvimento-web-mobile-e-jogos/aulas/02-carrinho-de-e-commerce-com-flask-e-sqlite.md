@@ -1,7 +1,7 @@
 # Carrinho de E-commerce com Flask e SQLite
 
 > 📱 **Usabilidade, Desenvolvimento Web, Mobile e Jogos** · Aula 2 de 2  
-> 📅 05/10/2026 · 👤 Fabio Tadeu, Nelson Augusto  
+> 📅 05/10/2026 · 👤 Nelson Augusto  
 > 📎 [Material da aula (PDF)](../materiais/aula-02-carrinho-de-e-commerce-com-flask-e-sqlite.pdf)
 
 ## **O que foi construído**

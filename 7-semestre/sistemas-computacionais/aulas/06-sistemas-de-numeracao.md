@@ -1,7 +1,7 @@
 # Sistemas de Numeração
 
 > 💾 **Sistemas Computacionais** · Aula 6 de 8  
-> 📅 10/04/2026 · 👤 Priscila Correa, Edgard Luiz  
+> 📅 10/04/2026 · 👤 Edgard Valderramas  
 > 📎 [Material da aula (PDF)](../materiais/aula-06-sistemas-de-numeracao.pdf)
 
 ## **O que é um Sistema de Numeração**

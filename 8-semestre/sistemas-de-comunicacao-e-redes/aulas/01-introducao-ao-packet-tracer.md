@@ -1,7 +1,7 @@
 # Introdução ao Packet Tracer
 
 > 🌐 **Sistemas de Comunicação e Redes** · Aula 1 de 5  
-> 📅 17/08/2026 · 👤 José Carmino, Maria Inês  
+> 📅 17/08/2026 · 👤 José Carmino  
 > 📎 [Material da aula (PKA)](../materiais/aula-01-introducao-ao-packet-tracer.pka)
 
 ## **O que é o Cisco Packet Tracer**

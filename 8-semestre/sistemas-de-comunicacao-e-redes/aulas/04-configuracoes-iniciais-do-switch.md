@@ -1,7 +1,7 @@
 # Configurações Iniciais do Switch
 
 > 🌐 **Sistemas de Comunicação e Redes** · Aula 4 de 5  
-> 📅 28/09/2026 · 👤 José Carmino, Maria Inês  
+> 📅 28/09/2026 · 👤 Maria Inês  
 > 📎 [Material da aula (PKA)](../materiais/aula-04-configuracoes-iniciais-do-switch.pka)
 
 ## **Por que fazer a configuração inicial**
