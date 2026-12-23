@@ -105,8 +105,8 @@ function telaInicio() {
       <h2>Meus Cursos</h2>
       <div class="chips">
         <a class="chip ${filtro === null ? 'on' : ''}" href="#/">Todos</a>
-        <a class="chip ${filtro === 'bacharelado' ? 'on' : ''}" href="#/semestre/bacharelado">Bacharelado</a>
         ${SEMS().map(s => `<a class="chip ${filtro === s ? 'on' : ''}" href="#/semestre/${s}">${s}º</a>`).join('')}
+        <a class="chip ${filtro === 'bacharelado' ? 'on' : ''}" href="#/semestre/bacharelado">Bacharelado</a>
         ${temExt() ? `<a class="chip ${filtro === 0 ? 'on' : ''}" href="#/semestre/0">Extensão</a>` : ''}
         ${temDual() ? `<a class="chip ${filtro === -1 ? 'on' : ''}" href="#/semestre/-1">DUAL</a>` : ''}
       </div>
