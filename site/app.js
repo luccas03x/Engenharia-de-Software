@@ -116,7 +116,7 @@ function telaInicio() {
       return `<a class="card" href="#/d/${c.slug}">
         <div class="cover" ${k.style}>${k.svg}<div class="em">${c.emoji}</div><div class="tag">${semCurto(c)}</div></div>
         <div class="body"><h3>${esc(c.nome)}</h3><div class="prof">${DUAL(c) ? '🏫' : '👤'} ${esc(c.profs)}</div>
-        <div class="meta"><span>📝 <b>${c.aulas.length}</b> aulas</span>${DUAL(c) ? `<span>✅ Concluído em <b>${c.aulas[0].data}</b></span>` : `<span>📎 <b>${nMats(c)}</b> materiais</span>`}</div></div>
+        <div class="meta"><span>📝 <b>${c.aulas.length}</b> aulas</span>${DUAL(c) ? `<span>⏱️ <b>${parseInt(c.carga) || '—'}</b> horas</span>` : `<span>📎 <b>${nMats(c)}</b> materiais</span>`}</div></div>
       </a>`;
     }).join('')}</div>
     <p class="foot">Anotações pessoais feitas durante as aulas. Os slides e PDFs são dos professores de cada disciplina.</p>`;
