@@ -50,6 +50,10 @@ function faixaSems() {
   }
   return partes.join(' e ') + ' semestre';
 }
+// carga horária do histórico da faculdade (disciplinas obrigatórias e extensão); as horas DUAL vêm de cada curso
+const H_BACHARELADO = 2840, H_EXTENSAO = 333;
+const horasDual = () => D.filter(DUAL).reduce((s, c) => s + (parseInt(c.carga) || 0), 0);
+const horas = h => h.toLocaleString('pt-BR') + 'h';
 const nMats = c => c.aulas.reduce((s, a) => s + a.mats.length, 0);
 const totalAulas = () => D.reduce((s, c) => s + c.aulas.length, 0);
 const totalMats = () => D.reduce((s, c) => s + nMats(c), 0);
@@ -87,7 +91,8 @@ function topo(placeholder) {
 function telaInicio() {
   sidebar(filtro === null ? 'home' : 's' + filtro);
   const lista = D.filter(c => filtro === null || c.sem === filtro);
-  const stats = [['📚', D.length, 'Disciplinas'], ['📝', totalAulas(), 'Aulas anotadas'], ['📎', totalMats(), 'Slides e PDFs'], ['📆', SEMS().length, 'Semestres']];
+  const stats = [['📚', D.length, 'Disciplinas'], ['📝', totalAulas(), 'Aulas anotadas'], ['📎', totalMats(), 'Slides e PDFs'],
+    ['🎓', horas(H_BACHARELADO), 'Bacharelado'], ['🏅', horas(H_EXTENSAO + horasDual()), 'Extensão e DUAL']];
   $('#main').innerHTML = topo(`Buscar em ${totalAulas()} aulas, fórmulas, conceitos…`) + `
     <section class="hero">
       <small>ANOTAÇÕES DE AULA</small>
