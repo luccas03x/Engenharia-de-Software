@@ -13,7 +13,7 @@
 
 ## 📌 Sobre o projeto
 
-Este repositório reúne quase todas as anotações pessoais que eu fiz durante as aulas do curso de **Engenharia de Software** na **Universidade São Judas Tadeu**, de **2023 a 2026**. Eu disse quase todas as anotações porque algumas aulas do último ano (7º e 8º Semestre) eu acabei perdendo.
+Este repositório reúne quase todas as anotações pessoais que eu fiz durante as aulas do curso de **Engenharia de Software** na **Universidade São Judas Tadeu**, de **2023 a 2026**. Eu disse quase todas as anotações porque algumas aulas do curso de extensão e do 8º semestre eu acabei perdendo.
 
 ## 🎓 Sobre o curso
 
@@ -35,7 +35,7 @@ Para ler, o melhor caminho é o **[site](https://luccas03x.github.io/Engenharia-
 - 🔎 **Busca** em todas as aulas de uma vez
 - 📝 **Leitor de aulas** com fórmulas, imagens e navegação entre aulas
 - 📎 **Slides e PDFs** dos professores ligados a cada aula
-- 📜 **[Certificados](certificados/README.md)** dos cursos de extensão e DUAL
+- 📜 **Certificados** dos cursos de extensão e DUAL
 
 ## 🛠️ Tecnologias
 
