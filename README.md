@@ -33,5 +33,6 @@ Para ler, o melhor caminho é o **[site](https://luccas03x.github.io/Engenharia-
 
 ## ⚠️ Observações
 
+- O repositório reúne as anotações do **1º ao 6º semestre**.
 - São **anotações pessoais**, feitas durante as aulas. Podem ter erros ou simplificações.
 - Os **slides e PDFs** de cada aula foram feitos pelos professores das disciplinas e estão aqui só como material de consulta.
