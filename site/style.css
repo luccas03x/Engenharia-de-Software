@@ -291,3 +291,46 @@ a.row:hover, .row.go:hover { background: var(--panel2); }
 [data-theme="light"] .tl-tag.ext { background: rgba(2,132,199,.12); color: #0369a1; }
 [data-theme="light"] .tl-tag.dual { background: rgba(234,88,12,.12); color: #c2410c; }
 @media (max-width: 900px) { .tl { padding-left: 40px; } .tl-ponto { left: -40px; width: 34px; height: 34px; font-size: 15px; } .tl::before { left: 16px; } .tl-ponto.ano { left: -46px; } }
+
+/* ---------- página do TCC ---------- */
+.tl-tag.tcc { background: rgba(192,77,240,.18); color: var(--link); }
+.dcover.tcc-cover { height: 170px; }
+.tcc-cover { background: radial-gradient(circle at 85% 20%, rgba(255,95,180,.45), transparent 45%), radial-gradient(circle at 15% 100%, rgba(123,47,247,.6), transparent 55%), linear-gradient(135deg, #2a1150, #4b1d7a 55%, #7b2ff7); }
+.tcc-cover .em { font-size: 28px; background: rgba(255,255,255,.14); display: grid; place-items: center; }
+.tcc-btns { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 16px; }
+.tcc-btns .btn { display: inline-flex; align-items: center; gap: 7px; }
+.tcc-stats { grid-template-columns: repeat(4, 1fr); }
+.tcc-sec { margin-bottom: 26px; }
+.tcc-sec h2 { font: 600 20px Poppins, sans-serif; margin-bottom: 14px; }
+.tcc-sec h2.mt { margin-top: 22px; }
+.tcc-sec p { color: var(--txt2); font-size: 14.5px; line-height: 1.7; }
+.tcc-shot { display: block; border-radius: 18px; overflow: hidden; border: 1px solid var(--line); transition: border-color .2s; }
+.tcc-shot:hover { border-color: var(--acc); }
+.tcc-shot img { display: block; width: 100%; }
+.tcc-dims { display: grid; grid-template-columns: repeat(5, 1fr); gap: 14px; }
+.tcc-dim { background: var(--panel); border: 1px solid var(--line); border-radius: 16px; padding: 18px; }
+.tcc-dim span { width: 44px; height: 44px; border-radius: 12px; display: grid; place-items: center; font-size: 22px; background: var(--panel2); margin-bottom: 12px; }
+.tcc-dim b { display: block; font: 600 16px Poppins, sans-serif; margin-bottom: 6px; }
+.tcc-dim p { color: var(--mut); font-size: 13px; line-height: 1.55; }
+.tcc-duas { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-bottom: 26px; }
+.tcc-duas .tcc-sec { margin: 0; }
+.tcc-box { background: var(--panel); border: 1px solid var(--line); border-radius: 18px; padding: 22px 24px; }
+.tcc-lista { list-style: none; display: grid; gap: 10px; }
+.tcc-lista li { position: relative; padding-left: 26px; color: var(--txt2); font-size: 14.5px; }
+.tcc-lista li::before { content: '✓'; position: absolute; left: 0; top: 0; width: 18px; height: 18px; border-radius: 50%; background: rgba(192,77,240,.18); color: var(--link); font-size: 11px; display: grid; place-items: center; font-weight: 700; }
+.tcc-tecs { display: flex; flex-wrap: wrap; gap: 8px; }
+.tcc-tecs span { padding: 5px 12px; border-radius: 999px; background: var(--panel2); border: 1px solid var(--line); font-size: 13px; color: var(--txt2); }
+.tcc-eu { display: flex; gap: 18px; align-items: flex-start; padding: 22px 24px; border-radius: 18px; border: 1px solid rgba(192,77,240,.4); background: linear-gradient(135deg, rgba(123,47,247,.16), rgba(255,95,180,.08)); }
+.tcc-eu h2 { margin-bottom: 6px; }
+.tcc-eu p b { color: var(--forte); }
+.tcc-eu-ic { width: 48px; height: 48px; flex-shrink: 0; border-radius: 14px; background: var(--grad); display: grid; place-items: center; font-size: 22px; }
+.tcc-equipe { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 12px; }
+.tcc-pessoa { display: flex; gap: 12px; align-items: center; padding: 12px 14px; background: var(--panel); border: 1px solid var(--line); border-radius: 14px; transition: border-color .2s; }
+a.tcc-pessoa:hover { border-color: var(--acc); }
+.tcc-pessoa .av { width: 40px; height: 40px; border-radius: 50%; flex-shrink: 0; display: grid; place-items: center; font: 600 14px Poppins, sans-serif; background: var(--panel2); color: var(--link); }
+.tcc-pessoa b { display: block; font-size: 14px; font-weight: 600; }
+.tcc-pessoa small { color: var(--mut); font-size: 12.5px; }
+.tcc-pessoa.eu { border-color: rgba(192,77,240,.5); }
+.tcc-pessoa.eu .av, .tcc-pessoa.orient .av { background: var(--grad); color: #fff; }
+@media (max-width: 1250px) { .tcc-dims { grid-template-columns: repeat(3, 1fr); } }
+@media (max-width: 900px) { .tcc-stats { grid-template-columns: 1fr 1fr; } .tcc-dims { grid-template-columns: 1fr 1fr; } .tcc-duas { grid-template-columns: 1fr; } .tcc-cover h1 { font-size: 24px; } }

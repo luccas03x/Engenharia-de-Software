@@ -66,7 +66,7 @@ const certDe = c => CERT.find(x => x.curso === c.slug);
 /* ---------- barra lateral ---------- */
 function sidebar(ativo) {
   const sems = [...SEMS(), ...(temExt() ? [0] : []), ...(temDual() ? [-1] : [])].map(s =>
-    `<a href="#/semestre/${s}" class="${ativo === 's' + s ? 'on' : ''}">${semNome(s)}<span>${D.filter(c => c.sem === s).length}</span></a>`).join('');
+    `<a href="#/semestre/${s}" class="${ativo === 's' + s ? 'on' : ''}">${semNome(s)}<span>${D.filter(c => c.sem === s).length + (s === TCC_SEM ? 1 : 0)}</span></a>`).join('');
   $('#sidebar').innerHTML = `
     <a class="logo" href="#/"><i><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 10 12 5 2 10l10 5 10-5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/><path d="M22 10v6"/></svg></i><div>Anotações<small>Engenharia de Software</small></div></a>
     <nav class="nav">
@@ -123,13 +123,15 @@ function telaInicio() {
         ${temDual() ? `<a class="chip ${filtro === -1 ? 'on' : ''}" href="#/semestre/-1">DUAL</a>` : ''}
       </div>
     </div>
-    <div class="grid">${lista.map(c => {
+    <div class="grid">${lista.map((c, i) => {
       const k = capa(c, 340, 118);
+      // o TCC entra logo depois da última matéria do 8º semestre
+      const tcc = c.sem === 8 && lista[i + 1]?.sem !== 8 ? cardTCC() : '';
       return `<a class="card" href="#/d/${c.slug}">
         <div class="cover" ${k.style}>${k.svg}<div class="em">${c.emoji}</div><div class="tag">${semCurto(c)}</div></div>
         <div class="body"><h3>${esc(c.nome)}</h3><div class="prof">${DUAL(c) ? '🏫' : '👤'} ${esc(c.profs)}</div>
         <div class="meta"><span>📝 <b>${c.aulas.length}</b> aulas</span>${DUAL(c) ? `<span>⏱️ <b>${parseInt(c.carga) || '—'}</b> horas</span>` : `<span>📎 <b>${nMats(c)}</b> materiais</span>`}</div></div>
-      </a>`;
+      </a>` + tcc;
     }).join('')}</div>
     <p class="foot">Anotações pessoais feitas durante as aulas. Os slides e PDFs são dos professores de cada disciplina.</p>`;
 }
@@ -254,8 +256,118 @@ function telaNaoEncontrada() {
 const ANO_INICIO = 2023;
 const FIM_GRADUACAO = '08/12/2026';
 // TCC: aparece no 8º semestre, mas ainda sem página (não é clicável)
-const TCC = `<div class="tl-curso off" aria-disabled="true"><span class="tl-em">📜</span>
-    <span><b>Trabalho de Conclusão de Curso</b><small>TCC em grupo</small></span></div>`;
+const TCC = `<a class="tl-curso" href="#/tcc"><span class="tl-em">📜</span>
+    <span><b>Trabalho de Conclusão de Curso</b><small><i class="tl-tag tcc">TCC</i>Adoção de IA</small></span></a>`;
+
+// página do TCC: apresenta o projeto e aponta para o repositório próprio dele
+const TCC_REPO = 'https://github.com/luccas03x/Adocao-de-IA';
+const TCC_SITE = 'https://analisedeia.duckdns.org/';
+const TCC_ARTIGO = 'https://revistaarace.com.br/arace/pt_BR/article/view/9874';
+const TCC_SEM = 8;
+function cardTCC() {
+  return `<a class="card" href="#/tcc">
+    <div class="cover tcc-cover"><div class="em">📜</div><div class="tag">${TCC_SEM}º sem · 2026</div></div>
+    <div class="body"><h3>Trabalho de Conclusão de Curso</h3><div class="prof">👤 Prof. Nelson Aguiar</div>
+    <div class="meta"><span>🤖 <b>Adoção de IA</b></span><span>👥 <b>${TCC_EQUIPE.length}</b> integrantes</span></div></div>
+  </a>`;
+}
+const TCC_DIMS = [
+  ['🖥️', 'Tecnologia', 'Infraestrutura, sistemas e ferramentas que a empresa já tem para receber a IA.'],
+  ['🏢', 'Organização', 'Cultura, liderança e processos que apoiam (ou travam) a mudança.'],
+  ['🗃️', 'Dados', 'Se os dados existem, estão organizados e têm qualidade para alimentar a IA.'],
+  ['🧠', 'Conhecimento', 'Se as pessoas sabem usar IA ou têm como aprender.'],
+  ['🧭', 'Estratégia', 'Se existe um objetivo claro para a IA dentro do negócio.'],
+];
+const TCC_EQUIPE = [
+  ['Arthur Gomes Paião', 'ArthurPaiao'], ['Felipe Carvalho Amaral', 'FelipeCarvalho989'],
+  ['Geovane dos Santos Martins', 'GeovanedosSantos'], ['Gustavo Alexandre Ruckert', 'Ruck4s'],
+  ['José Luis da Costa Junior', 'ReddyMaine'], ['Leonardo Hossokawa de Oliveira', 'hossokawa'],
+  ['Luccas Alberto Geraldes Andrade', 'luccas03x'], ['Nathan Silva Barreto', ''],
+];
+// o que a busca enxerga da página do TCC
+const tccTexto = () => [
+  'Adoção de IA. Trabalho de Conclusão de Curso (TCC) em grupo, orientado pelo Prof. Nelson Aguiar.',
+  'Uma plataforma que mede o quanto uma empresa está pronta para adotar inteligência artificial e diz o que fazer primeiro.',
+  'Modelo de prontidão organizacional para IA com 5 dimensões e 19 fatores, vindos de uma revisão da literatura com 35 estudos.',
+  ...TCC_DIMS.map(([, n, t]) => n + ': ' + t),
+  'Questionário, resultado, análise com a Ada, plano de ação, relatório em PDF, painel administrativo.',
+  'React, TypeScript, Tailwind CSS, Vite, Python, Django, Django REST Framework, PostgreSQL, Celery, Redis, Ollama, Gemma 3, WeasyPrint, Docker, GitHub Actions.',
+  'Artigo publicado na revista ARACÊ. Validação de conteúdo com especialistas.',
+  'Equipe: ' + TCC_EQUIPE.map(x => x[0]).join(', ') + '.',
+].join(' ');
+
+function telaTCC() {
+  sidebar('s8');
+  $('#main').innerHTML = topo(`Buscar em ${totalAulas()} aulas…`) + `
+    <div class="crumb"><a href="#/">Início</a> › <a href="#/semestre/8">8º semestre</a> › <b>Trabalho de Conclusão de Curso</b></div>
+    <section class="dhead">
+      <div class="dcover tcc-cover"><div class="em">📜</div><div><h1>Adoção de IA</h1><p>Trabalho de Conclusão de Curso · 8º semestre · 2026</p></div></div>
+      <div class="dinfo">
+        <div><h4>Sobre o projeto</h4><p>Uma plataforma que mede o quanto uma empresa está pronta para adotar inteligência artificial e diz o que fazer primeiro. A empresa responde a um questionário, recebe uma nota de 0 a 100 em cada dimensão do modelo e um plano de ação montado pela Ada, a IA do sistema.</p>
+          <div class="tcc-btns">
+            <a class="btn big" href="${TCC_REPO}" target="_blank" rel="noopener">${GH_ICON} Ver o código</a>
+            <a class="btn big" href="${TCC_SITE}" target="_blank" rel="noopener">🔗 Site do projeto</a>
+            <a class="btn big" href="${TCC_ARTIGO}" target="_blank" rel="noopener">📄 Artigo publicado</a>
+          </div></div>
+        <div><h4>Informações</h4><div class="kv">
+          <span>Orientador</span><b>Prof. Nelson Aguiar</b>
+          <span>Grupo</span><b>${TCC_EQUIPE.length} integrantes</b>
+          <span>Ano</span><b>2026</b>
+          <span>Publicação</span><b>Revista ARACÊ</b>
+        </div></div>
+      </div>
+    </section>
+
+    <div class="stats tcc-stats">
+      <div class="stat"><div class="ic">🧩</div><div><b>5</b><span>dimensões</span></div></div>
+      <div class="stat"><div class="ic">🎯</div><div><b>19</b><span>fatores de prontidão</span></div></div>
+      <div class="stat"><div class="ic">📚</div><div><b>35</b><span>estudos revisados</span></div></div>
+      <div class="stat"><div class="ic">💯</div><div><b>0–100</b><span>nota por dimensão</span></div></div>
+    </div>
+
+    <section class="tcc-sec">
+      <h2>O sistema</h2>
+      <a class="tcc-shot" href="${TCC_SITE}" target="_blank" rel="noopener"><img src="assets/tcc-banner.jpg" alt="Página inicial do Adoção de IA, com a Ada e um exemplo de resultado"></a>
+    </section>
+
+    <section class="tcc-sec">
+      <h2>As cinco dimensões</h2>
+      <div class="tcc-dims">${TCC_DIMS.map(([e, n, t]) => `<div class="tcc-dim"><span>${e}</span><b>${n}</b><p>${t}</p></div>`).join('')}</div>
+    </section>
+
+    <div class="tcc-duas">
+      <section class="tcc-sec tcc-box">
+        <h2>O que o sistema faz</h2>
+        <ul class="tcc-lista">
+          <li>Cadastro da empresa e entrada com e-mail ou conta Google</li>
+          <li>Questionário que salva as respostas sozinho</li>
+          <li>Resultado com índice geral e nota de cada dimensão</li>
+          <li>Análise das respostas pela Ada, com um plano de ação</li>
+          <li>Relatório em PDF e acompanhamento entre avaliações</li>
+          <li>Painel administrativo e tema claro e escuro</li>
+        </ul>
+      </section>
+      <section class="tcc-sec tcc-box">
+        <h2>Tecnologias</h2>
+        <div class="tcc-tecs">${['React', 'TypeScript', 'Tailwind CSS', 'Vite', 'Python', 'Django', 'Django REST', 'PostgreSQL', 'Celery', 'Redis', 'Ollama · Gemma 3', 'WeasyPrint', 'Docker', 'GitHub Actions'].map(t => `<span>${t}</span>`).join('')}</div>
+        <h2 class="mt">A pesquisa</h2>
+        <p>O modelo saiu de uma revisão estruturada da literatura e teve o questionário validado por especialistas. A pesquisa virou o artigo <a class="lnk" href="${TCC_ARTIGO}" target="_blank" rel="noopener"><i>Modelo de prontidão organizacional para IA</i></a>, publicado na revista ARACÊ.</p>
+      </section>
+    </div>
+
+    <section class="tcc-sec tcc-eu">
+      <div class="tcc-eu-ic">👤</div>
+      <div><h2>Minha participação</h2><p>Ajudei no desenvolvimento do <b>front-end</b> e na <b>documentação</b> do projeto, e fiz o <b>formulário de validação</b> que os especialistas responderam para avaliar o questionário.</p></div>
+    </section>
+
+    <section class="tcc-sec">
+      <h2>Equipe</h2>
+      <div class="tcc-equipe">
+        <div class="tcc-pessoa orient"><span class="av">🎓</span><div><b>Prof. Nelson Aguiar</b><small>Orientador</small></div></div>
+        ${TCC_EQUIPE.map(([n, gh]) => `<${gh ? `a href="https://github.com/${gh}" target="_blank" rel="noopener"` : 'div'} class="tcc-pessoa${gh === 'luccas03x' ? ' eu' : ''}"><span class="av">${n.split(' ').map(x => x[0]).filter((x, i, a) => i === 0 || i === a.length - 1).join('')}</span><div><b>${n}</b><small>${gh ? '@' + gh : 'Integrante'}</small></div></${gh ? 'a' : 'div'}>`).join('')}
+      </div>
+    </section>`;
+}
 function periodo(c) {
   if (c.sem > 0) return { ano: ANO_INICIO + Math.floor((c.sem - 1) / 2), metade: (c.sem - 1) % 2 + 1 };
   const [, m, a] = c.aulas[0].data.split('/').map(Number);
@@ -354,7 +466,10 @@ function carregarBusca() {
   if (!BUSCA) BUSCA = fetch('site/busca.json').then(r => r.json()).then(L => L.map(([ci, ai, t]) => {
     const c = D[ci], a = c.aulas[ai];
     return { c, a, t, k: norm(a.nome + ' ' + c.nome + ' ' + t) };
-  }));
+  }).concat([{
+    c: { emoji: '📜', nome: 'Trabalho de Conclusão de Curso' }, a: { nome: 'Adoção de IA' }, href: '#/tcc', cab: '📜 Trabalho de Conclusão de Curso · 2026',
+    t: tccTexto(), k: norm('Adoção de IA Trabalho de Conclusão de Curso TCC ' + tccTexto()),
+  }]));
   return BUSCA;
 }
 
@@ -383,8 +498,8 @@ async function buscar(q) {
     .map(r => ({ r, score: termos.every(t => r.k.includes(t)) ? termos.reduce((s, t) => s + (norm(r.a.nome).includes(t) ? 10 : 0) + (norm(r.c.nome).includes(t) ? 3 : 0), 1) : 0 }))
     .filter(x => x.score).sort((x, y) => y.score - x.score).slice(0, 12);
   box.hidden = false;
-  box.innerHTML = res.length ? res.map(({ r }, i) => `<a href="#/d/${r.c.slug}/${r.a.n}" class="${i ? '' : 'sel'}">
-      <small>${r.c.emoji} ${esc(r.c.nome)} · Aula ${r.a.n} · ${r.a.data}</small>
+  box.innerHTML = res.length ? res.map(({ r }, i) => `<a href="${r.href || `#/d/${r.c.slug}/${r.a.n}`}" class="${i ? '' : 'sel'}">
+      <small>${r.cab || `${r.c.emoji} ${esc(r.c.nome)} · Aula ${r.a.n} · ${r.a.data}`}</small>
       <b>${esc(r.a.nome)}</b>${r.t.trim() ? `<p>${trecho(r.t, termos)}</p>` : ''}</a>`).join('')
     : `<div class="empty">Nada encontrado para “${esc(q)}”.</div>`;
 }
@@ -419,6 +534,7 @@ function rota() {
   if (p[0] === 'semestre') { filtro = p[1] === 'bacharelado' ? 'bacharelado' : Number.isNaN(+p[1]) ? null : +p[1]; return telaInicio(); }
   if (p[0] === 'materiais') return telaMateriais();
   if (p[0] === 'linha-do-tempo') return telaLinhaDoTempo();
+  if (p[0] === 'tcc') return telaTCC();
   if (p[0] === 'certificados') return telaCertificados(CERT_TIPOS.some(([t]) => t === p[1]) ? p[1] : null);
   if (p[0] === 'd') {
     const c = bySlug(p[1]);
@@ -437,7 +553,7 @@ function titulo() {
   const c = p[0] === 'd' && bySlug(p[1]);
   const a = c && c.aulas.find(x => x.n === +p[2]);
   const nome = a ? `${a.nome} · ${c.nome}` : c ? c.nome
-    : p[0] === 'materiais' ? 'Materiais' : p[0] === 'certificados' ? 'Certificados' : p[0] === 'linha-do-tempo' ? 'Linha do tempo'
+    : p[0] === 'materiais' ? 'Materiais' : p[0] === 'certificados' ? 'Certificados' : p[0] === 'linha-do-tempo' ? 'Linha do tempo' : p[0] === 'tcc' ? 'TCC · Adoção de IA'
     : p[0] === 'semestre' && p[1] ? (p[1] === 'bacharelado' ? 'Bacharelado' : semNome(+p[1])) : '';
   document.title = (nome ? nome + ' · ' : '') + 'Engenharia de Software · Anotações';
 }
