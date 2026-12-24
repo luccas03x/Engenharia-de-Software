@@ -72,6 +72,7 @@ function sidebar(ativo) {
     <nav class="nav">
       <a href="#/" class="${ativo === 'home' ? 'on' : ''}">🏠 Início</a>
       <a href="#/materiais" class="${ativo === 'mat' ? 'on' : ''}">📎 Materiais<span>${totalMats()}</span></a>
+      <a href="#/linha-do-tempo" class="${ativo === 'tl' ? 'on' : ''}">🕒 Linha do tempo</a>
     </nav>
     <div class="nav-t">Semestres</div>
     <nav class="nav">${sems}</nav>
@@ -79,9 +80,20 @@ function sidebar(ativo) {
     <nav class="nav">${CERT_TIPOS.map(([t, nome]) => `<a href="#/certificados/${t}" class="${ativo === 'c' + t ? 'on' : ''}">${nome}<span>${CERT.filter(x => x.tipo === t).length}</span></a>`).join('')}</nav>` : ''}`;
 }
 
+const temaClaro = () => document.documentElement.dataset.theme === 'light';
+function trocarTema() {
+  const claro = !temaClaro();
+  if (claro) document.documentElement.dataset.theme = 'light'; else delete document.documentElement.dataset.theme;
+  try { localStorage.setItem('tema', claro ? 'claro' : 'escuro'); } catch (e) { /* sem armazenamento: vale só nesta visita */ }
+  document.querySelector('meta[name="theme-color"]')?.setAttribute('content', claro ? '#f6f3fb' : '#0f0a1a');
+  const b = $('#tema'); if (b) b.textContent = claro ? '🌙' : '☀️';
+}
+document.addEventListener('click', e => { if (e.target.closest('#tema')) trocarTema(); });
+
 function topo(placeholder) {
   return `<div class="top">
     <label class="search">🔎 <input id="q" type="search" autocomplete="off" placeholder="${esc(placeholder)}"><kbd>/</kbd></label>
+    <button class="tema" id="tema" type="button" title="Alternar tema claro/escuro" aria-label="Alternar tema claro/escuro">${temaClaro() ? '🌙' : '☀️'}</button>
     <a class="gh" href="${REPO}" target="_blank" rel="noopener">${GH_ICON} GitHub</a>
     <div class="results" id="results" hidden></div>
   </div>`;
@@ -172,7 +184,10 @@ async function telaAula(c, n) {
           <span class="btns">${a.mats.map(m => btnMat(m, true)).join('')}<a class="btn big" href="${REPO}/blob/main/${esc(a.f)}" target="_blank" rel="noopener">${GH_ICON} Ver no GitHub</a></span>
         </div>
       </header>
-      <article class="md" id="md"><p class="loading">Carregando anotação…</p></article>
+      <div class="aula-corpo">
+        <article class="md" id="md"><p class="loading">Carregando anotação…</p></article>
+        <aside class="toc" id="toc" hidden></aside>
+      </div>
       <nav class="pager">
         ${prev ? `<a href="#/d/${c.slug}/${prev.n}"><small>← Aula anterior</small>${esc(prev.nome)}</a>` : ''}
         ${next ? `<a class="next" href="#/d/${c.slug}/${next.n}"><small>Próxima aula →</small>${esc(next.nome)}</a>` : ''}
@@ -182,9 +197,50 @@ async function telaAula(c, n) {
   try {
     const txt = await (await fetch(a.f)).text();
     md.innerHTML = renderMd(txt, a.f);
+    sumario(md);
   } catch (e) {
     md.innerHTML = `<p class="loading">Não foi possível carregar esta aula. <a href="${REPO}/blob/main/${esc(a.f)}">Abrir no GitHub</a></p>`;
   }
+}
+
+// sumário: títulos da aula num índice fixo ao lado (só em aulas longas)
+let tocObs = null;
+function sumario(md) {
+  const toc = md.parentElement.querySelector('.toc');
+  if (!toc || !md.isConnected) return;
+  // texto visível do elemento (sem a cópia "escondida" das fórmulas do KaTeX)
+  const texto = el => { const c = el.cloneNode(true); c.querySelectorAll('.katex-mathml').forEach(x => x.remove()); return c.textContent.replace(/\s+/g, ' ').trim(); };
+  let hs = [...md.querySelectorAll('h2')], nome = texto;
+  if (hs.length < 4) hs = [...md.querySelectorAll('h2, h3')];
+  if (hs.length < 4) {
+    // revisões e gabaritos: sem títulos, mas com questões numeradas em negrito ("**1 -** ...")
+    hs = [...md.querySelectorAll('p')].filter(p => p.firstElementChild?.tagName === 'STRONG' && p.firstChild === p.firstElementChild
+      && /^\s*\d+\s*[-–.)]/.test(p.firstElementChild.textContent));
+    nome = p => 'Questão ' + p.firstElementChild.textContent.match(/\d+/)[0] + ' · ' + texto(p).replace(/^\d+\s*[-–.)]\s*/, '').slice(0, 38).trim() + '…';
+  }
+  if (hs.length < 4) return;
+  hs.forEach((h, i) => h.id = 'sec-' + i);
+  toc.innerHTML = `<div class="toc-t">Nesta aula</div>` + hs.map((h, i) =>
+    `<a href="#" data-sec="sec-${i}" class="${h.tagName === 'H3' && hs.some(x => x.tagName === 'H2') ? 'sub' : ''}">${esc(nome(h))}</a>`).join('');
+  toc.hidden = false;
+  md.parentElement.classList.add('com-toc');
+  toc.addEventListener('click', e => {
+    const l = e.target.closest('[data-sec]'); if (!l) return;
+    e.preventDefault();
+    document.getElementById(l.dataset.sec)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+  // destaca a seção que está sendo lida
+  if (tocObs) tocObs.disconnect();
+  tocObs = new IntersectionObserver(ents => {
+    ents.forEach(en => {
+      if (!en.isIntersecting) return;
+      toc.querySelectorAll('a').forEach(a => a.classList.toggle('on', a.dataset.sec === en.target.id));
+      const on = toc.querySelector('a.on');
+      if (on && (on.offsetTop < toc.scrollTop || on.offsetTop + on.offsetHeight > toc.scrollTop + toc.clientHeight))
+        toc.scrollTop = on.offsetTop - toc.clientHeight / 2;
+    });
+  }, { rootMargin: '0px 0px -75% 0px' });
+  hs.forEach(h => tocObs.observe(h));
 }
 
 function telaNaoEncontrada() {
@@ -192,6 +248,39 @@ function telaNaoEncontrada() {
   $('#main').innerHTML = topo(`Buscar em ${totalAulas()} aulas…`) + `
     <div class="vazio"><div class="big">🧭</div><h2>Página não encontrada</h2>
       <p>Esse endereço não existe ou mudou de lugar.</p><a class="btn" href="#/">🏠 Voltar ao início</a></div>`;
+}
+
+// período (ano e metade do ano) de um curso: semestres pela grade, extensão e DUAL pela data da 1ª aula
+const ANO_INICIO = 2023;
+function periodo(c) {
+  if (c.sem > 0) return { ano: ANO_INICIO + Math.floor((c.sem - 1) / 2), metade: (c.sem - 1) % 2 + 1 };
+  const [, m, a] = c.aulas[0].data.split('/').map(Number);
+  return { ano: a, metade: m <= 7 ? 1 : 2 };
+}
+function telaLinhaDoTempo() {
+  sidebar('tl');
+  const anos = [...new Set(D.map(c => periodo(c).ano))].sort();
+  const item = c => `<a class="tl-curso" href="#/d/${c.slug}"><span class="tl-em">${c.emoji}</span>
+      <span><b>${esc(c.nome)}</b><small>${c.sem > 0 ? '' : c.sem === 0 ? '<i class="tl-tag ext">Extensão</i>' : '<i class="tl-tag dual">DUAL</i>'}${c.aulas.length} aulas</small></span></a>`;
+  const inicio = D.filter(c => c.sem === 1).flatMap(c => c.aulas.map(a => a.data.split('/').reverse().join('-'))).sort()[0];
+  const fmt = iso => iso ? iso.split('-').reverse().join('/') : '';
+  $('#main').innerHTML = topo(`Buscar em ${totalAulas()} aulas…`) + `
+    <div class="bar"><h2>🕒 Linha do tempo</h2><span class="tl-sub">${anos[0]} → ${anos[anos.length - 1]} · ${SEMS().length} semestres</span></div>
+    <div class="tl">
+      <div class="tl-marco"><span class="tl-ponto">🚀</span><div><b>Início da graduação</b><small>${fmt(inicio)} · Engenharia de Software na Universidade São Judas Tadeu</small></div></div>
+      ${anos.map(ano => `<section class="tl-ano"><div class="tl-ano-t"><span class="tl-ponto ano">${ano}</span></div>
+        ${[1, 2].map(m => {
+          const cs = D.filter(c => { const p = periodo(c); return p.ano === ano && p.metade === m; });
+          if (!cs.length) return '';
+          const sem = (ano - ANO_INICIO) * 2 + m;
+          const aulas = cs.reduce((s, c) => s + c.aulas.length, 0);
+          return `<div class="tl-periodo"><div class="tl-p-head"><h3>${sem}º semestre</h3><span>${m === 1 ? 'fev – jun' : 'ago – dez'} ${ano} · ${aulas} aulas</span></div>
+            <div class="tl-cursos">${cs.sort((a, b) => (a.sem > 0 ? 0 : 1) - (b.sem > 0 ? 0 : 1)).map(item).join('')}</div></div>`;
+        }).join('')}
+        ${ano === anos[anos.length - 1] ? `<div class="tl-marco"><span class="tl-ponto">👥</span><div><b>TCC em grupo</b><small>${ano} · Trabalho de Conclusão de Curso</small></div></div>
+          <div class="tl-marco fim"><span class="tl-ponto">🎓</span><div><b>Formado em Engenharia de Software</b><small>${ano} · ${totalAulas()} aulas anotadas ao longo do curso</small></div></div>` : ''}
+      </section>`).join('')}
+    </div>`;
 }
 
 function telaCertificados(tipo) {
@@ -326,6 +415,7 @@ function rota() {
   filtro = null;
   if (p[0] === 'semestre') { filtro = p[1] === 'bacharelado' ? 'bacharelado' : Number.isNaN(+p[1]) ? null : +p[1]; return telaInicio(); }
   if (p[0] === 'materiais') return telaMateriais();
+  if (p[0] === 'linha-do-tempo') return telaLinhaDoTempo();
   if (p[0] === 'certificados') return telaCertificados(CERT_TIPOS.some(([t]) => t === p[1]) ? p[1] : null);
   if (p[0] === 'd') {
     const c = bySlug(p[1]);
@@ -344,12 +434,19 @@ function titulo() {
   const c = p[0] === 'd' && bySlug(p[1]);
   const a = c && c.aulas.find(x => x.n === +p[2]);
   const nome = a ? `${a.nome} · ${c.nome}` : c ? c.nome
-    : p[0] === 'materiais' ? 'Materiais' : p[0] === 'certificados' ? 'Certificados'
+    : p[0] === 'materiais' ? 'Materiais' : p[0] === 'certificados' ? 'Certificados' : p[0] === 'linha-do-tempo' ? 'Linha do tempo'
     : p[0] === 'semestre' && p[1] ? (p[1] === 'bacharelado' ? 'Bacharelado' : semNome(+p[1])) : '';
   document.title = (nome ? nome + ' · ' : '') + 'Engenharia de Software · Anotações';
 }
 
 $('#menu-btn').addEventListener('click', () => $('#sidebar').classList.toggle('open'));
+
+// botão "voltar ao topo": aparece depois de descer bastante
+const btnTopo = Object.assign(document.createElement('button'), { className: 'topo-btn', type: 'button', title: 'Voltar ao topo', textContent: '↑' });
+btnTopo.setAttribute('aria-label', 'Voltar ao topo');
+btnTopo.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+document.body.appendChild(btnTopo);
+window.addEventListener('scroll', () => btnTopo.classList.toggle('show', window.scrollY > 700), { passive: true });
 window.addEventListener('hashchange', () => { rota(); titulo(); });
 
 (async () => {
