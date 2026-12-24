@@ -51,7 +51,7 @@ function faixaSems() {
   return partes.join(' e ') + ' semestre';
 }
 // carga horária do histórico da faculdade (disciplinas obrigatórias e extensão); as horas DUAL vêm de cada curso
-const H_BACHARELADO = 2840, H_EXTENSAO = 333;
+const H_BACHARELADO = 2840, H_EXTENSAO = 411;   // 333h + 30h + 48h
 const horasDual = () => D.filter(DUAL).reduce((s, c) => s + (parseInt(c.carga) || 0), 0);
 const horas = h => h.toLocaleString('pt-BR') + 'h';
 const nMats = c => c.aulas.reduce((s, a) => s + a.mats.length, 0);
@@ -282,7 +282,7 @@ const TCC_REPO = 'https://github.com/luccas03x/Adocao-de-IA';
 const TCC_SITE = 'https://analisedeia.duckdns.org/';
 const TCC_ARTIGO = 'https://revistaarace.com.br/arace/pt_BR/article/view/9874';
 const TCC_SEM = 8;
-const TCC_COR = 17;   // capa no mesmo estilo das matérias (rede de pontos), em tom roxo
+const TCC_COR = 29;   // capa no mesmo estilo das matérias (rede de pontos), em tom roxo
 function cardTCC() {
   return `<a class="card" href="#/tcc">
     <div class="cover">${capaSvg(TCC_COR, 340, 118)}<div class="em">📜</div><div class="tag">${TCC_SEM}º sem · 2026</div></div>
