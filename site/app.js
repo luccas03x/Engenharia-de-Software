@@ -252,6 +252,10 @@ function telaNaoEncontrada() {
 
 // período (ano e metade do ano) de um curso: semestres pela grade, extensão e DUAL pela data da 1ª aula
 const ANO_INICIO = 2023;
+const FIM_GRADUACAO = '08/12/2026';
+// TCC: aparece no 8º semestre, mas ainda sem página (não é clicável)
+const TCC = `<div class="tl-curso off" aria-disabled="true"><span class="tl-em">👥</span>
+    <span><b>Trabalho de Conclusão de Curso</b><small>TCC em grupo</small></span></div>`;
 function periodo(c) {
   if (c.sem > 0) return { ano: ANO_INICIO + Math.floor((c.sem - 1) / 2), metade: (c.sem - 1) % 2 + 1 };
   const [, m, a] = c.aulas[0].data.split('/').map(Number);
@@ -275,10 +279,9 @@ function telaLinhaDoTempo() {
           const sem = (ano - ANO_INICIO) * 2 + m;
           const aulas = cs.reduce((s, c) => s + c.aulas.length, 0);
           return `<div class="tl-periodo"><div class="tl-p-head"><h3>${sem}º semestre</h3><span>${m === 1 ? 'fev – jun' : 'ago – dez'} ${ano} · ${aulas} aulas</span></div>
-            <div class="tl-cursos">${cs.sort((a, b) => (a.sem > 0 ? 0 : 1) - (b.sem > 0 ? 0 : 1)).map(item).join('')}</div></div>`;
+            <div class="tl-cursos">${cs.sort((a, b) => (a.sem > 0 ? 0 : 1) - (b.sem > 0 ? 0 : 1)).map(item).join('')}${sem === 8 ? TCC : ''}</div></div>`;
         }).join('')}
-        ${ano === anos[anos.length - 1] ? `<div class="tl-marco"><span class="tl-ponto">👥</span><div><b>TCC em grupo</b><small>${ano} · Trabalho de Conclusão de Curso</small></div></div>
-          <div class="tl-marco fim"><span class="tl-ponto">🎓</span><div><b>Formado em Engenharia de Software</b><small>${ano} · ${totalAulas()} aulas anotadas ao longo do curso</small></div></div>` : ''}
+        ${ano === anos[anos.length - 1] ? `<div class="tl-marco fim"><span class="tl-ponto">🎓</span><div><b>Formado em Engenharia de Software</b><small>${FIM_GRADUACAO}</small></div></div>` : ''}
       </section>`).join('')}
     </div>`;
 }
