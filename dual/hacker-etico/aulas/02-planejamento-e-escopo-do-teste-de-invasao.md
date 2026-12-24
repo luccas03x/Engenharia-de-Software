@@ -1,7 +1,7 @@
 # Planejamento e Escopo do Teste de Invasão
 
 > 🕵️ **Hacker Ético** · Aula 2 de 10  
-> ✅ Concluído em 25/11/2025 · 🏫 Cisco Networking Academy
+> 📅 25/11/2025 · 🏫 Cisco Networking Academy
 
 ## **Por que Planejar**
 

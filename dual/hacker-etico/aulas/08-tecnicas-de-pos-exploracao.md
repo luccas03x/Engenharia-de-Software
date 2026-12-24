@@ -1,7 +1,7 @@
 # Técnicas de Pós-Exploração
 
 > 🕵️ **Hacker Ético** · Aula 8 de 10  
-> ✅ Concluído em 25/11/2025 · 🏫 Cisco Networking Academy
+> 📅 25/11/2025 · 🏫 Cisco Networking Academy
 
 ## **O que Vem Depois da Invasão**
 

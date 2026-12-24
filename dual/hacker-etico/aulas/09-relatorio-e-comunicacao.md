@@ -1,7 +1,7 @@
 # Relatório e Comunicação
 
 > 🕵️ **Hacker Ético** · Aula 9 de 10  
-> ✅ Concluído em 25/11/2025 · 🏫 Cisco Networking Academy
+> 📅 25/11/2025 · 🏫 Cisco Networking Academy
 
 ## **O Relatório é o Produto**
 

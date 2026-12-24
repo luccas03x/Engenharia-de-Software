@@ -1,7 +1,7 @@
 # Introdução ao Hacking Ético e ao Teste de Invasão
 
 > 🕵️ **Hacker Ético** · Aula 1 de 10  
-> ✅ Concluído em 25/11/2025 · 🏫 Cisco Networking Academy
+> 📅 25/11/2025 · 🏫 Cisco Networking Academy
 
 ## **Hacking Ético e Teste de Invasão**
 

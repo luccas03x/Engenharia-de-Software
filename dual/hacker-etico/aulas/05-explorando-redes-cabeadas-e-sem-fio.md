@@ -1,7 +1,7 @@
 # Explorando Redes Cabeadas e Sem Fio
 
 > 🕵️ **Hacker Ético** · Aula 5 de 10  
-> ✅ Concluído em 25/11/2025 · 🏫 Cisco Networking Academy
+> 📅 25/11/2025 · 🏫 Cisco Networking Academy
 
 ## **Ataques a Redes Cabeadas**
 

@@ -1,7 +1,7 @@
 # Gateways, ARP e Roteamento
 
 > 🔌 **Conceitos Básicos de Redes** · Aula 4 de 5  
-> ✅ Concluído em 27/11/2025 · 🏫 Cisco Networking Academy
+> 📅 27/11/2025 · 🏫 Cisco Networking Academy
 
 **Módulos 12 a 14 do curso:** *Gateways to Other Networks*, *The ARP Process* e *Routing Between Networks*.
 

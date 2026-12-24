@@ -1,7 +1,7 @@
 # Ferramentas e Análise de Código
 
 > 🕵️ **Hacker Ético** · Aula 10 de 10  
-> ✅ Concluído em 25/11/2025 · 🏫 Cisco Networking Academy
+> 📅 25/11/2025 · 🏫 Cisco Networking Academy
 
 ## **Por que Programar**
 

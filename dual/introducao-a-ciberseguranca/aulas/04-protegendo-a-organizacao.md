@@ -1,7 +1,7 @@
 # Protegendo a Organização
 
 > 🛡️ **Introdução à Cibersegurança** · Aula 4 de 5  
-> ✅ Concluído em 13/11/2025 · 🏫 Cisco Networking Academy
+> 📅 13/11/2025 · 🏫 Cisco Networking Academy
 
 ## **Firewalls**
 

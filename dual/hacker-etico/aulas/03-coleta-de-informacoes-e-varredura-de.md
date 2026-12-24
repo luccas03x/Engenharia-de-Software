@@ -1,7 +1,7 @@
 # Coleta de Informações e Varredura de Vulnerabilidades
 
 > 🕵️ **Hacker Ético** · Aula 3 de 10  
-> ✅ Concluído em 25/11/2025 · 🏫 Cisco Networking Academy
+> 📅 25/11/2025 · 🏫 Cisco Networking Academy
 
 ## **Reconhecimento**
 

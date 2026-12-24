@@ -1,7 +1,7 @@
 # Endereçamento IPv4, IPv6 e DHCP
 
 > 🔌 **Conceitos Básicos de Redes** · Aula 3 de 5  
-> ✅ Concluído em 27/11/2025 · 🏫 Cisco Networking Academy
+> 📅 27/11/2025 · 🏫 Cisco Networking Academy
 
 **Módulos 8 a 11 do curso:** *The Internet Protocol*, *IPv4 and Network Segmentation*, *IPv6 Addressing Formats and Rules* e *Dynamic Addressing with DHCP*.
 

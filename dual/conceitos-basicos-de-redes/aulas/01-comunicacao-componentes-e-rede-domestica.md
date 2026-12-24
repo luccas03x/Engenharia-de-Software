@@ -1,7 +1,7 @@
 # Comunicação, Componentes e Rede Doméstica
 
 > 🔌 **Conceitos Básicos de Redes** · Aula 1 de 5  
-> ✅ Concluído em 27/11/2025 · 🏫 Cisco Networking Academy
+> 📅 27/11/2025 · 🏫 Cisco Networking Academy
 
 **Módulos 1 a 4 do curso:** *Communication in a Connected World*, *Network Components, Types, and Connections*, *Wireless and Mobile Networks* e *Build a Home Network*.
 

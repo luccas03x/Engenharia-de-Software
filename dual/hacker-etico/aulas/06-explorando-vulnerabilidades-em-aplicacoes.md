@@ -1,7 +1,7 @@
 # Explorando Vulnerabilidades em Aplicações
 
 > 🕵️ **Hacker Ético** · Aula 6 de 10  
-> ✅ Concluído em 25/11/2025 · 🏫 Cisco Networking Academy
+> 📅 25/11/2025 · 🏫 Cisco Networking Academy
 
 ## **OWASP Top 10**
 

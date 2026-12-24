@@ -1,7 +1,7 @@
 # Princípios de Comunicação, Meios e Camada de Acesso
 
 > 🔌 **Conceitos Básicos de Redes** · Aula 2 de 5  
-> ✅ Concluído em 27/11/2025 · 🏫 Cisco Networking Academy
+> 📅 27/11/2025 · 🏫 Cisco Networking Academy
 
 **Módulos 5 a 7 do curso:** *Communication Principles*, *Network Media* e *The Access Layer*.
 

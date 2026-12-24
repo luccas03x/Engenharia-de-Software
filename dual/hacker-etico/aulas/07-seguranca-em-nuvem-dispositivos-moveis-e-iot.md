@@ -1,7 +1,7 @@
 # Segurança em Nuvem, Dispositivos Móveis e IoT
 
 > 🕵️ **Hacker Ético** · Aula 7 de 10  
-> ✅ Concluído em 25/11/2025 · 🏫 Cisco Networking Academy
+> 📅 25/11/2025 · 🏫 Cisco Networking Academy
 
 ## **Nuvem**
 

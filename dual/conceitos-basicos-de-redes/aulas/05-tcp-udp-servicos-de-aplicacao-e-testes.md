@@ -1,7 +1,7 @@
 # TCP, UDP, Serviços de Aplicação e Testes
 
 > 🔌 **Conceitos Básicos de Redes** · Aula 5 de 5  
-> ✅ Concluído em 27/11/2025 · 🏫 Cisco Networking Academy
+> 📅 27/11/2025 · 🏫 Cisco Networking Academy
 
 **Módulos 15 a 17 do curso:** *TCP and UDP*, *Application Layer Services* e *Network Testing Utilities*.
 

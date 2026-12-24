@@ -1,7 +1,7 @@
 # Ataques de Engenharia Social
 
 > 🕵️ **Hacker Ético** · Aula 4 de 10  
-> ✅ Concluído em 25/11/2025 · 🏫 Cisco Networking Academy
+> 📅 25/11/2025 · 🏫 Cisco Networking Academy
 
 ## **Engenharia Social**
 

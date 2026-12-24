@@ -180,7 +180,7 @@ async function telaAula(c, n) {
       <header class="ahead">
         <a class="course" href="#/d/${c.slug}">${c.emoji} ${esc(c.nome)} · Aula ${a.n} de ${c.aulas.length}</a>
         <h1>${esc(a.nome)}</h1>
-        <div class="info"><span>${DUAL(c) ? '✅ Concluído em' : '📅'} ${a.data}</span><span>${DUAL(c) ? '🏫' : '👤'} ${esc(a.prof)}</span>
+        <div class="info"><span>📅 ${a.data}</span><span>${DUAL(c) ? '🏫' : '👤'} ${esc(a.prof)}</span>
           <span class="btns">${a.mats.map(m => btnMat(m, true)).join('')}<a class="btn big" href="${REPO}/blob/main/${esc(a.f)}" target="_blank" rel="noopener">${GH_ICON} Ver no GitHub</a></span>
         </div>
       </header>
@@ -220,7 +220,7 @@ function sumario(md) {
   }
   if (hs.length < 4) return;
   hs.forEach((h, i) => h.id = 'sec-' + i);
-  toc.innerHTML = `<div class="toc-t">Nesta aula</div>` + hs.map((h, i) =>
+  toc.innerHTML = `<div class="toc-t">Índice</div>` + hs.map((h, i) =>
     `<a href="#" data-sec="sec-${i}" class="${h.tagName === 'H3' && hs.some(x => x.tagName === 'H2') ? 'sub' : ''}">${esc(nome(h))}</a>`).join('');
   toc.hidden = false;
   md.parentElement.classList.add('com-toc');
