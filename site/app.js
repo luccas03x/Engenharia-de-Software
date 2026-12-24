@@ -264,9 +264,10 @@ const TCC_REPO = 'https://github.com/luccas03x/Adocao-de-IA';
 const TCC_SITE = 'https://analisedeia.duckdns.org/';
 const TCC_ARTIGO = 'https://revistaarace.com.br/arace/pt_BR/article/view/9874';
 const TCC_SEM = 8;
+const TCC_COR = 17;   // capa no mesmo estilo das matérias (rede de pontos), em tom roxo
 function cardTCC() {
   return `<a class="card" href="#/tcc">
-    <div class="cover tcc-cover"><div class="em">📜</div><div class="tag">${TCC_SEM}º sem · 2026</div></div>
+    <div class="cover">${capaSvg(TCC_COR, 340, 118)}<div class="em">📜</div><div class="tag">${TCC_SEM}º sem · 2026</div></div>
     <div class="body"><h3>Trabalho de Conclusão de Curso</h3><div class="prof">👤 Prof. Nelson Aguiar</div>
     <div class="meta"><span>🤖 <b>Adoção de IA</b></span><span>👥 <b>${TCC_EQUIPE.length}</b> integrantes</span></div></div>
   </a>`;
@@ -301,7 +302,7 @@ function telaTCC() {
   $('#main').innerHTML = topo(`Buscar em ${totalAulas()} aulas…`) + `
     <div class="crumb"><a href="#/">Início</a> › <a href="#/semestre/8">8º semestre</a> › <b>Trabalho de Conclusão de Curso</b></div>
     <section class="dhead">
-      <div class="dcover tcc-cover"><div class="em">📜</div><div><h1>Adoção de IA</h1><p>Trabalho de Conclusão de Curso · 8º semestre · 2026</p></div></div>
+      <div class="dcover">${capaSvg(TCC_COR, 1000, 150)}<div class="em">📜</div><div><h1>Adoção de IA</h1><p>Trabalho de Conclusão de Curso · 8º semestre · 2026</p></div></div>
       <div class="dinfo">
         <div><h4>Sobre o projeto</h4><p>Uma plataforma que mede o quanto uma empresa está pronta para adotar inteligência artificial e diz o que fazer primeiro. A empresa responde a um questionário, recebe uma nota de 0 a 100 em cada dimensão do modelo e um plano de ação montado pela Ada, a IA do sistema.</p>
           <div class="tcc-btns">

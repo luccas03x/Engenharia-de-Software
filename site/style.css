@@ -294,9 +294,6 @@ a.row:hover, .row.go:hover { background: var(--panel2); }
 
 /* ---------- página do TCC ---------- */
 .tl-tag.tcc { background: rgba(192,77,240,.18); color: var(--link); }
-.dcover.tcc-cover { height: 170px; }
-.tcc-cover { background: radial-gradient(circle at 85% 20%, rgba(255,95,180,.45), transparent 45%), radial-gradient(circle at 15% 100%, rgba(123,47,247,.6), transparent 55%), linear-gradient(135deg, #2a1150, #4b1d7a 55%, #7b2ff7); }
-.tcc-cover .em { font-size: 28px; background: rgba(255,255,255,.14); display: grid; place-items: center; }
 .tcc-btns { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 16px; }
 .tcc-btns .btn { display: inline-flex; align-items: center; gap: 7px; }
 .tcc-stats { grid-template-columns: repeat(4, 1fr); }
@@ -333,4 +330,4 @@ a.tcc-pessoa:hover { border-color: var(--acc); }
 .tcc-pessoa.eu { border-color: rgba(192,77,240,.5); }
 .tcc-pessoa.eu .av, .tcc-pessoa.orient .av { background: var(--grad); color: #fff; }
 @media (max-width: 1250px) { .tcc-dims { grid-template-columns: repeat(3, 1fr); } }
-@media (max-width: 900px) { .tcc-stats { grid-template-columns: 1fr 1fr; } .tcc-dims { grid-template-columns: 1fr 1fr; } .tcc-duas { grid-template-columns: 1fr; } .tcc-cover h1 { font-size: 24px; } }
+@media (max-width: 900px) { .tcc-stats { grid-template-columns: 1fr 1fr; } .tcc-dims { grid-template-columns: 1fr 1fr; } .tcc-duas { grid-template-columns: 1fr; } }
