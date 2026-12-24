@@ -60,7 +60,24 @@ const totalMats = () => D.reduce((s, c) => s + nMats(c), 0);
 const bySlug = slug => D.find(c => c.slug === slug);
 const btnMat = (m, big) => `<a class="btn${big ? ' big' : ''}" href="${esc(m.f)}" target="_blank" rel="noopener" onclick="event.stopPropagation()">📄 ${m.t}</a>`;
 
-const CERT_TIPOS = [['extensao', 'Extensão'], ['dual', 'Cursos DUAL']];
+const CERT_TIPOS = [['bacharelado', 'Bacharelado'], ['extensao', 'Extensão'], ['dual', 'Cursos DUAL']];
+// microcertificados das disciplinas: o portal da faculdade mostra "Concluído", mas o PDF ainda não baixa.
+// Quando o PDF sair, ele entra em certificados.json e a linha daqui é apagada.
+const MICRO = {
+  'analise-dos-fenomenos-fisicos-da-natureza': ['160 horas', '08/07/2023'],
+  'medicao-em-ciencias-e-representacao-grafica': ['160 horas', '08/07/2023'],
+  'organizacao-de-computadores-e-sistemas-operacionais': ['160 horas', '29/12/2023'],
+  'programacao-de-solucoes-computacionais': ['160 horas', '15/12/2023'],
+  'modelos-metodos-e-tecnicas-de-engenharia-de-software': ['160 horas', '04/07/2024'],
+  'fenomenos-eletricos-magneticos-e-oscilatorios': ['160 horas', '24/12/2024'],
+  'modelagem-e-simulacao-de-sistemas-eletricos-e-magneticos': ['160 horas', '24/12/2024'],
+  'analise-de-dados-e-big-data': ['160 horas', '08/07/2025'],
+  'gestao-em-tecnologia-da-informacao': ['160 horas', '08/07/2025'],
+  'inteligencia-artificial': ['160 horas', '22/12/2025'],
+  'sistemas-computacionais-e-seguranca': ['160 horas', '22/12/2025'],
+  'sistemas-automatizados': ['160 horas', '09/07/2026'],
+  'sistemas-computacionais': ['160 horas', '09/07/2026'],
+};
 const certDe = c => CERT.find(x => x.curso === c.slug);
 
 /* ---------- barra lateral ---------- */
@@ -153,7 +170,8 @@ function telaDisciplina(c, soMaterial) {
           <span>Aulas</span><b>${c.aulas.length}</b>
           ${DUAL(c) ? '' : `<span>Materiais</span><b>${nMats(c)}</b>`}
           <span>${DUAL(c) ? 'Conclusão' : 'Período'}</span><b>${ini.data === fim.data ? ini.data : ini.data + ' – ' + fim.data}</b>
-          ${certDe(c) ? `<span>Certificado</span><b><a class="lnk" href="${esc(certDe(c).pdf)}" target="_blank" rel="noopener">📄 Ver certificado</a></b>` : ''}
+          ${certDe(c)?.pdf ? `<span>Certificado</span><b><a class="lnk" href="${esc(certDe(c).pdf)}" target="_blank" rel="noopener">📄 Ver certificado</a></b>` : ''}
+          ${certDe(c) && !certDe(c).pdf ? `<span>Certificado</span><b><span class="ok">✅ Concluído</span> · ${esc(certDe(c).carga.replace(' horas', 'h'))} · ${esc(certDe(c).periodo)}<small class="pend">PDF ainda indisponível no portal da faculdade</small></b>` : ''}
         </div></div>
       </div>
     </section>
@@ -408,10 +426,11 @@ function telaCertificados(tipo) {
       ${CERT_TIPOS.map(([t, nome]) => `<a class="chip ${tipo === t ? 'on' : ''}" href="#/certificados/${t}">${nome}</a>`).join('')}
     </div></div>
     <div class="grid">${lista.map(x => `<div class="card cert">
-      <a class="cover" href="${esc(x.pdf)}" target="_blank" rel="noopener"><img src="${esc(x.img)}" alt="Certificado: ${esc(x.nome)}" loading="lazy"><div class="tag">${x.tipo === 'dual' ? 'DUAL' : 'Extensão'} · ${x.ano}</div></a>
+      ${x.pdf ? `<a class="cover" href="${esc(x.pdf)}" target="_blank" rel="noopener"><img src="${esc(x.img)}" alt="Certificado: ${esc(x.nome)}" loading="lazy"><div class="tag">${x.tipo === 'dual' ? 'DUAL' : 'Extensão'} · ${x.ano}</div></a>`
+        : `<div class="cover pend-cover">${capaSvg(bySlug(x.curso)?.cor ?? 0, 340, 240)}<div class="pend-box"><span>✅</span><b>Concluído</b><small>PDF em breve</small></div><div class="tag">Bacharelado · ${x.ano}</div></div>`}
       <div class="body"><h3>${esc(x.nome)}</h3><div class="prof">🏫 ${esc(x.inst)}</div>
         <div class="meta"><span>📅 ${esc(x.periodo.replace('Concluído em ', ''))}</span>${x.carga ? `<span>⏱️ ${esc(x.carga)}</span>` : ''}</div>
-        <div class="cbtns"><a class="btn" href="${esc(x.pdf)}" target="_blank" rel="noopener">📄 PDF</a>${x.curso && bySlug(x.curso) ? `<a class="btn" href="#/d/${x.curso}">📝 Ver anotações</a>` : ''}</div>
+        <div class="cbtns">${x.pdf ? `<a class="btn" href="${esc(x.pdf)}" target="_blank" rel="noopener">📄 PDF</a>` : '<span class="btn off">📄 PDF indisponível</span>'}${x.curso && bySlug(x.curso) ? `<a class="btn" href="#/d/${x.curso}">📝 Ver anotações</a>` : ''}</div>
       </div></div>`).join('')}</div>`;
 }
 
@@ -573,5 +592,9 @@ window.addEventListener('hashchange', () => { rota(); titulo(); });
   marked.use(markedKatex({ throwOnError: false, nonStandard: true }));
   D = await (await fetch('site/dados.json')).json();
   try { CERT = await (await fetch('site/certificados.json')).json(); } catch (e) { CERT = []; }
+  Object.entries(MICRO).forEach(([slug, [carga, data]]) => {
+    const c = bySlug(slug);
+    if (c && !CERT.some(x => x.curso === slug)) CERT.push({ slug, curso: slug, nome: c.nome, tipo: 'bacharelado', inst: 'Universidade São Judas Tadeu', periodo: data, ano: data.slice(-4), carga, pdf: null });
+  });
   rota(); titulo();
 })();

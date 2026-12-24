@@ -331,3 +331,14 @@ a.tcc-pessoa:hover { border-color: var(--acc); }
 .tcc-pessoa.eu .av, .tcc-pessoa.orient .av { background: var(--grad); color: #fff; }
 @media (max-width: 1250px) { .tcc-dims { grid-template-columns: repeat(3, 1fr); } }
 @media (max-width: 900px) { .tcc-stats { grid-template-columns: 1fr 1fr; } .tcc-dims { grid-template-columns: 1fr 1fr; } .tcc-duas { grid-template-columns: 1fr; } }
+
+/* ---------- microcertificados sem PDF ---------- */
+.kv .ok { color: #4ade80; }
+[data-theme="light"] .kv .ok { color: #15803d; }
+.kv .pend { display: block; font-weight: 400; color: var(--mut); font-size: 12px; margin-top: 2px; }
+.pend-cover { position: relative; display: grid !important; place-items: center; background: none !important; }
+.pend-cover svg { opacity: .55; }
+.pend-box { position: relative; display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 16px 26px; border-radius: 16px; background: rgba(15,10,26,.7); border: 1px solid rgba(255,255,255,.15); color: #fff; }
+.pend-box span { font-size: 30px; }
+.pend-box b { font: 600 17px Poppins, sans-serif; }
+.pend-box small { color: #d6cce8; font-size: 12.5px; }
