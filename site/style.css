@@ -196,3 +196,9 @@ a.row:hover, .row.go:hover { background: var(--panel2); }
 .lnk:hover { text-decoration: underline; }
 .cert .cover .tag { top: auto; bottom: 10px; }
 @media (max-width: 1250px) and (min-width: 901px) { .stats { grid-template-columns: repeat(3, 1fr); } }
+.vazio { text-align: center; padding: 80px 20px; color: var(--mut); }
+.vazio .big { font-size: 48px; }
+.vazio h2 { color: #fff; margin: 12px 0 6px; }
+.vazio p { margin-bottom: 18px; }
+.row.go:focus-visible { outline: 2px solid #a855f7; outline-offset: -2px; }
+@media (max-width: 900px) { #main { padding-bottom: 96px; } }

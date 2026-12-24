@@ -6,7 +6,7 @@
 
 ## Função Polinomial do 1º grau
 
-Toda função polinomial de grau 1 representada por $f(x)=ax+b$ ou $y=ax+b$, com $a$ e $b$ $\in$ $\Reals$, e $a$ $\ne$ 0, definida para todo 𝑥 ****real, é denominada função do 1º grau.
+Toda função polinomial de grau 1 representada por $f(x)=ax+b$ ou $y=ax+b$, com $a$ e $b$ $\in$ $\Reals$, e $a$ $\ne$ 0, definida para todo 𝑥 real, é denominada função do 1º grau.
 
 ![](../imagens/aula-02-01.png)
 

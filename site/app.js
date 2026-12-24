@@ -127,7 +127,7 @@ function telaDisciplina(c, soMaterial) {
   const k = capa(c, 1000, 150);
   const aulas = c.aulas.filter(a => !soMaterial || a.mats.length);
   const ini = c.aulas[0], fim = c.aulas[c.aulas.length - 1];
-  $('#main').innerHTML = topo(`Buscar em ${c.nome}…`) + `
+  $('#main').innerHTML = topo(`Buscar em ${totalAulas()} aulas…`) + `
     <div class="crumb"><a href="#/">Início</a> › <a href="#/semestre/${c.sem}">${semNome(c.sem)}</a> › <b>${esc(c.nome)}</b></div>
     <section class="dhead">
       <div class="dcover" ${k.style}>${k.svg}<div class="em">${c.emoji}</div><div><h1>${esc(c.nome)}</h1><p>${c.sem > 0 ? semNome(c.sem) : c.sem === 0 ? 'Curso de extensão' : 'Curso DUAL'} · ${c.ano}</p></div></div>
@@ -137,7 +137,7 @@ function telaDisciplina(c, soMaterial) {
           <span>${DUAL(c) ? 'Instituição' : 'Professores'}</span><b>${esc(c.profs)}</b>
           ${c.carga ? `<span>Carga horária</span><b>${esc(c.carga)}</b>` : ''}
           <span>Aulas</span><b>${c.aulas.length}</b>
-          <span>Materiais</span><b>${nMats(c)}</b>
+          ${DUAL(c) ? '' : `<span>Materiais</span><b>${nMats(c)}</b>`}
           <span>${DUAL(c) ? 'Conclusão' : 'Período'}</span><b>${ini.data === fim.data ? ini.data : ini.data + ' – ' + fim.data}</b>
           ${certDe(c) ? `<span>Certificado</span><b><a class="lnk" href="${esc(certDe(c).pdf)}" target="_blank" rel="noopener">📄 Ver certificado</a></b>` : ''}
         </div></div>
@@ -149,7 +149,7 @@ function telaDisciplina(c, soMaterial) {
         <a class="chip ${soMaterial ? 'on' : ''}" href="#/d/${c.slug}/material">Com material</a>
       </div>` : ''}</div>
       <div class="row hd"><span>#</span><span>Aula</span><span>${DUAL(c) ? 'Conclusão' : 'Data'}</span><span>${DUAL(c) ? 'Instituição' : 'Professor'}</span><span></span></div>
-      ${aulas.map(a => `<div class="row go" data-go="#/d/${c.slug}/${a.n}">
+      ${aulas.map(a => `<div class="row go" tabindex="0" role="link" data-go="#/d/${c.slug}/${a.n}">
         <span class="n">${String(a.n).padStart(2, '0')}</span><span class="t">${esc(a.nome)}</span>
         <span class="d">${a.data}</span><span class="p" title="${esc(a.prof)}">${esc(a.prof)}</span>
         <span class="b">${a.mats.length ? a.mats.map(m => btnMat(m)).join('') : DUAL(c) ? '' : '<span class="btn off">sem material</span>'}</span>
@@ -178,12 +178,20 @@ async function telaAula(c, n) {
         ${next ? `<a class="next" href="#/d/${c.slug}/${next.n}"><small>Próxima aula →</small>${esc(next.nome)}</a>` : ''}
       </nav>
     </div>`;
+  const md = $('#md');
   try {
     const txt = await (await fetch(a.f)).text();
-    $('#md').innerHTML = renderMd(txt, a.f);
+    md.innerHTML = renderMd(txt, a.f);
   } catch (e) {
-    $('#md').innerHTML = `<p class="loading">Não foi possível carregar esta aula. <a href="${REPO}/blob/main/${esc(a.f)}">Abrir no GitHub</a></p>`;
+    md.innerHTML = `<p class="loading">Não foi possível carregar esta aula. <a href="${REPO}/blob/main/${esc(a.f)}">Abrir no GitHub</a></p>`;
   }
+}
+
+function telaNaoEncontrada() {
+  sidebar('');
+  $('#main').innerHTML = topo(`Buscar em ${totalAulas()} aulas…`) + `
+    <div class="vazio"><div class="big">🧭</div><h2>Página não encontrada</h2>
+      <p>Esse endereço não existe ou mudou de lugar.</p><a class="btn" href="#/">🏠 Voltar ao início</a></div>`;
 }
 
 function telaCertificados(tipo) {
@@ -208,7 +216,7 @@ function telaMateriais() {
     <div class="bar"><h2>📎 Slides e PDFs dos professores</h2></div>
     ${D.filter(c => nMats(c)).map(c => `<section class="list mat-group">
       <div class="lh"><h2>${c.emoji} ${esc(c.nome)}</h2><span class="chip">${semCurto(c)}</span></div>
-      ${c.aulas.filter(a => a.mats.length).map(a => `<div class="row go" data-go="#/d/${c.slug}/${a.n}">
+      ${c.aulas.filter(a => a.mats.length).map(a => `<div class="row go" tabindex="0" role="link" data-go="#/d/${c.slug}/${a.n}">
         <span class="n">${String(a.n).padStart(2, '0')}</span><span class="t">${esc(a.nome)}</span>
         <span class="d">${a.data}</span><span class="p" title="${esc(a.prof)}">${esc(a.prof)}</span>
         <span class="b">${a.mats.map(m => btnMat(m)).join('')}</span></div>`).join('')}
@@ -222,6 +230,9 @@ function renderMd(txt, arquivo) {
   let i = 1;
   while (i < linhas.length && (linhas[i].trim() === '' || linhas[i].startsWith('> '))) i++;
   txt = linhas.slice(i).join('\n').replace(/\n---\n\n[^\n]*\n?$/, '\n');
+  // fórmulas $$…$$ recuadas (dentro de listas) não são reconhecidas como bloco: viram $$…$$ numa linha só
+  txt = txt.replace(/^([ \t]+)\$\$[ \t]*\n([\s\S]*?)\n[ \t]*\$\$[ \t]*$/gm,
+    (m, rec, corpo) => rec + '$$' + corpo.split('\n').map(l => l.trim()).filter(Boolean).join(' ') + '$$');
 
   const html = marked.parse(txt);
   const box = document.createElement('div');
@@ -246,11 +257,12 @@ function renderMd(txt, arquivo) {
 }
 
 /* ---------- busca ---------- */
-async function carregarBusca() {
-  if (!BUSCA) BUSCA = (await (await fetch('site/busca.json')).json()).map(([ci, ai, t]) => {
+function carregarBusca() {
+  // guarda a promessa: digitar rápido não baixa o índice várias vezes
+  if (!BUSCA) BUSCA = fetch('site/busca.json').then(r => r.json()).then(L => L.map(([ci, ai, t]) => {
     const c = D[ci], a = c.aulas[ai];
     return { c, a, t, k: norm(a.nome + ' ' + c.nome + ' ' + t) };
-  });
+  }));
   return BUSCA;
 }
 
@@ -274,6 +286,7 @@ async function buscar(q) {
   const termos = norm(q).split(/\s+/).filter(x => x.length > 1);
   if (!termos.length) { box.hidden = true; return; }
   const idx = await carregarBusca();
+  if ($('#q')?.value !== q) return;   // o usuário já digitou outra coisa
   const res = idx
     .map(r => ({ r, score: termos.every(t => r.k.includes(t)) ? termos.reduce((s, t) => s + (norm(r.a.nome).includes(t) ? 10 : 0) + (norm(r.c.nome).includes(t) ? 3 : 0), 1) : 0 }))
     .filter(x => x.score).sort((x, y) => y.score - x.score).slice(0, 12);
@@ -289,6 +302,15 @@ document.addEventListener('keydown', e => {
   if (e.key === '/' && document.activeElement?.id !== 'q') { e.preventDefault(); $('#q')?.focus(); }
   if (e.key === 'Escape') { const r = $('#results'); if (r) r.hidden = true; }
   if (e.key === 'Enter' && document.activeElement?.id === 'q') { const s = $('#results a.sel'); if (s) location.hash = s.getAttribute('href'); }
+  if ((e.key === 'ArrowDown' || e.key === 'ArrowUp') && document.activeElement?.id === 'q') {
+    const L = [...document.querySelectorAll('#results a')]; if (!L.length) return;
+    e.preventDefault();
+    const i = L.findIndex(a => a.classList.contains('sel'));
+    const j = (i + (e.key === 'ArrowDown' ? 1 : -1) + L.length) % L.length;
+    L.forEach(a => a.classList.remove('sel')); L[j].classList.add('sel'); L[j].scrollIntoView({ block: 'nearest' });
+  }
+  // linhas de aula acessíveis pelo teclado
+  if (e.key === 'Enter' && document.activeElement?.dataset?.go) location.hash = document.activeElement.dataset.go;
 });
 document.addEventListener('click', e => {
   const go = e.target.closest('[data-go]');
@@ -305,21 +327,34 @@ function rota() {
   if (p[0] === 'semestre') { filtro = p[1] === 'bacharelado' ? 'bacharelado' : Number.isNaN(+p[1]) ? null : +p[1]; return telaInicio(); }
   if (p[0] === 'materiais') return telaMateriais();
   if (p[0] === 'certificados') return telaCertificados(CERT_TIPOS.some(([t]) => t === p[1]) ? p[1] : null);
-  if (p[0] === 'd' && bySlug(p[1])) {
+  if (p[0] === 'd') {
     const c = bySlug(p[1]);
+    if (!c) return telaNaoEncontrada();
     if (p[2] === 'material') return telaDisciplina(c, true);
-    if (p[2]) return telaAula(c, +p[2]);
+    if (p[2]) return c.aulas.some(a => a.n === +p[2]) ? telaAula(c, +p[2]) : telaNaoEncontrada();
     return telaDisciplina(c);
   }
+  if (p[0]) return telaNaoEncontrada();
   telaInicio();
 }
 
+// título da aba do navegador conforme a página
+function titulo() {
+  const p = location.hash.replace(/^#\/?/, '').split('/');
+  const c = p[0] === 'd' && bySlug(p[1]);
+  const a = c && c.aulas.find(x => x.n === +p[2]);
+  const nome = a ? `${a.nome} · ${c.nome}` : c ? c.nome
+    : p[0] === 'materiais' ? 'Materiais' : p[0] === 'certificados' ? 'Certificados'
+    : p[0] === 'semestre' && p[1] ? (p[1] === 'bacharelado' ? 'Bacharelado' : semNome(+p[1])) : '';
+  document.title = (nome ? nome + ' · ' : '') + 'Engenharia de Software · Anotações';
+}
+
 $('#menu-btn').addEventListener('click', () => $('#sidebar').classList.toggle('open'));
-window.addEventListener('hashchange', rota);
+window.addEventListener('hashchange', () => { rota(); titulo(); });
 
 (async () => {
   marked.use(markedKatex({ throwOnError: false, nonStandard: true }));
   D = await (await fetch('site/dados.json')).json();
   try { CERT = await (await fetch('site/certificados.json')).json(); } catch (e) { CERT = []; }
-  rota();
+  rota(); titulo();
 })();

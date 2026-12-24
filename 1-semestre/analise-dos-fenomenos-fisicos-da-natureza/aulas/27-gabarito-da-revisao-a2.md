@@ -13,31 +13,47 @@ $V = \frac{60}{3,6} = 16,67 m/s$
 
 Agora, aplicando a fóruma de torricelli.
 
-$V^2 = Vo^2-2\centerdot a\centerdotΔS\\
+$$
+\begin{gathered}
+V^2 = Vo^2-2\centerdot a\centerdotΔS\\
 V = velocidade \space final\\
 V_O = velocidade \space inicial\\
 a = aceleração\\
-ΔS = variação \space de \space espaço$
+ΔS = variação \space de \space espaço
+\end{gathered}
+$$
 
 Como queremos que o veículo pare $V= 0$.
 
-$0^2 = 16,67^2 - 2\centerdot 5\centerdot ΔS\\
+$$
+\begin{gathered}
+0^2 = 16,67^2 - 2\centerdot 5\centerdot ΔS\\
 10\centerdotΔS = 277,77\\
-ΔS = 27, 77 m$
+ΔS = 27, 77 m
+\end{gathered}
+$$
 
 Sabendo agora que a velocidade limite para circulação será reduzida de 60 km/h para 50
 km/h, vamos calcular a nova distância de frenagem.
 
-$V = 50/3,6 = 13,89 m/s\\
+$$
+\begin{gathered}
+V = 50/3,6 = 13,89 m/s\\
 V^2 = Vo^2-2\centerdot a\centerdotΔS\\
 0^2 = 13,89^2 -2\centerdot5\centerdotΔS\\
 10\centerdotΔS = 192,90\\
-ΔS = 19,29 m$
+ΔS = 19,29 m
+\end{gathered}
+$$
 
 Desta forma, a parada completa do veículo será reduzida em:
 
-$ΔS_1 - ΔS_2 = 27,77 - 19,29\\
-ΔS_1 - ΔS_2 = 8,48 m$
+$$
+\begin{gathered}
+ΔS_1 - ΔS_2 = 27,77 - 19,29\\
+ΔS_1 - ΔS_2 = 8,48 m
+\end{gathered}
+$$
 
 **Resposta:** o valor mais próximo será a 9m (<u>Alternativa B</u>).
 
@@ -46,19 +62,31 @@ $ΔS_1 - ΔS_2 = 27,77 - 19,29\\
 **2 -** MRUV. Devemos começar a resolução deste problema por meio da utilização da equação
 denominada torricelli, ue é colocada da seguinte forma:
 
-$0 = 14²-2.5.ΔS_1 \\
-ΔS_1 = 19,6 m$
+$$
+\begin{gathered}
+0 = 14²-2.5.ΔS_1 \\
+ΔS_1 = 19,6 m
+\end{gathered}
+$$
 
 Todavia, quando nos deparamos com a existência de um motorista desatento, devemos
 separá-la em duas partes. Neste trecho, o deslocamento será:
 
-$15^2= 14^2-2\centerdot1\centerdotΔS2’ \\
-ΔS2’ = 14,5 m$
+$$
+\begin{gathered}
+15^2= 14^2-2\centerdot1\centerdotΔS2’ \\
+ΔS2’ = 14,5 m
+\end{gathered}
+$$
 
 Em seguida, freia à 5,00 m/s², percorrendo um deslocamento
 
-$0 = 15^2-2\centerdot5\centerdotΔS2’’\\
-ΔS2’’ = 22,5m$
+$$
+\begin{gathered}
+0 = 15^2-2\centerdot5\centerdotΔS2’’\\
+ΔS2’’ = 22,5m
+\end{gathered}
+$$
 
 Assim, podemos afirmar que o desatento percorre no total $22,5 m + 14,5 m = 37 m$,
 percorrendo a mais que o atento $37 m – 19,6 m = 17,4 m$.
@@ -120,7 +148,9 @@ $S_1=S_2\rightarrow K_1+80=K_2+120 \rightarrow K_1-K_2=40km$
 
 **7-** Resolução:
 
-$Aceleração= \frac{velocidade}{tempo} \\
+$$
+\begin{gathered}
+\text{Aceleração}= \frac{\text{velocidade}}{\text{tempo}} \\
 A = \frac{6}{2}\\
 A=3m/s^2\\
 V=Vo +AT\\
@@ -128,9 +158,11 @@ V=40+3\centerdot10\\
 V=70m/s\\
 V^2=Vo^2+2A\centerdot \Delta S\\
 70^2=40^2+2\centerdot3\centerdot \Delta S\\
-4900-1600=6.DeltaS\\
+4900-1600=6\Delta S\\
 \Delta S = 3300/6\\
-\Delta S = 550m$
+\Delta S = 550m
+\end{gathered}
+$$
 
 Outra forma:
 
@@ -141,9 +173,13 @@ $V$ = velocidade inicial (40m/s)
 $t$ = tempo (10s)
 $a$ = aceleração (3m/s²)
 
-$S=0+40\centerdot10+\frac{1}{2}\centerdot3\centerdot10^2\\
+$$
+\begin{gathered}
+S=0+40\centerdot10+\frac{1}{2}\centerdot3\centerdot10^2\\
 S=400+150\\
-S=550m$
+S=550m
+\end{gathered}
+$$
 
 **Resposta:** <u>Alternativa D</u>
 
@@ -198,27 +234,38 @@ $$
 
 A função acima se parece com a função de segundo grau $y = ax² + bx + c$. Sabendo que c = 3, e que as raízes são 1 e 3, temos:
 
-$a(x - 1)(x - 3) = 0\\
-a(x² - 4x + 3) = 0$
+$$
+\begin{gathered}
+a(x - 1)(x - 3) = 0\\
+a(x² - 4x + 3) = 0
+\end{gathered}
+$$
 
 Substituindo o vértice na equação, temos:
 
-$a(2^2 - 4\centerdot2 + 3) = -1\\
+$$
+\begin{gathered}
+a(2^2 - 4\centerdot2 + 3) = -1\\
 a(4 - 8 + 3) = -1\\
 -a = -1\\
-a = 1$
+a = 1
+\end{gathered}
+$$
 
 Logo, temos: $S = So + Vot + at²/2$
 
-$y = ax^2 + bx + c\\
+$$
+\begin{gathered}
+y = ax^2 + bx + c\\
 1 = a/2 → a = 2 m/s^2\\
 b = Vo = -4 m/s\\
-c = 3 m$
+c = 3 m
+\end{gathered}
+$$
 
 A equação horária da velocidade é: $v = -4 + 2t$.
 
-As raízes da equação são 1 e 3, as coordenadas do vértice são (2, -1), e a função da posição é   $s
-= 3 - 4t + t²$.
+As raízes da equação são 1 e 3, as coordenadas do vértice são (2, -1), e a função da posição é $s = 3 - 4t + t^2$.
 
 **Resposta:** <u>Alternativa A</u>
 
@@ -277,13 +324,21 @@ Em lançamentos precisamos observar que juntaremos tanto as fórmulas do MRU qua
 
 Logo:
 
-$180=0+30t \\
-t=6s$
+$$
+\begin{gathered}
+180=0+30t \\
+t=6s
+\end{gathered}
+$$
 
 Agora substituindo:
 
-$H=0+40\centerdot6 -\frac{(10\centerdot6^2)}{2} \\
-H=240-180 \rightarrow H=60m$
+$$
+\begin{gathered}
+H=0+40\centerdot6 -\frac{(10\centerdot6^2)}{2} \\
+H=240-180 \rightarrow H=60m
+\end{gathered}
+$$
 
 **Resposta:** <u>Alternativa B</u>
 
@@ -309,7 +364,9 @@ $$
 
 **18 -** Resolução:
 
-$F=m\centerdot a \\ 
+$$
+\begin{gathered}
+F=m\centerdot a \\
 (1) \space 480=120.a \\
 (2) \space F=140.a\\
 a=\frac{F}{140}\\
@@ -317,7 +374,9 @@ a=\frac{F}{140}\\
 480 = 120\centerdot \frac{F}{140}\\
 480 =\ \frac{6F}{7}\\
 3360 = 6F\\
-F= 560N$ 
+F= 560N
+\end{gathered}
+$$
 
 **Resposta:** <u>Alternativa C</u>
 
@@ -334,19 +393,27 @@ $\vec{F_1}+\vec{F_2}=m\centerdot \vec{a} \\ F_1-F_2=m \centerdot a \\ 5F_2-F_2=m
 **20 -** Antes de mais nada, devemos saber que o trabalho realizado por uma força é dada pelo
 produto da força aplicada multiplicada pela distância percorrida, assim:
 
-$W = F \centerdot d\\
+$$
+\begin{gathered}
+W = F \centerdot d\\
 W = 100 \centerdot 2\\
-W = 200J$
+W = 200J
+\end{gathered}
+$$
 
 Portanto, assumindo que o bloco esteja apoiado sobre uma superfície horizontal, podemos
 afirmar que o trabalho realizado pela força Peso e pela força Normal são nulas, veja:
 
 *"Trabalho realizado pela força Peso"*
 
-$W = F \centerdot d \centerdot cos \space 90°\\
+$$
+\begin{gathered}
+W = F \centerdot d \centerdot cos \space 90°\\
 W = (m \centerdot g) \centerdot d \centerdot 0\\
 W = 0\\
-P = N = 0$
+P = N = 0
+\end{gathered}
+$$
 
 Observe também que se existe atrito, o mesmo, exercerá uma força contrária ao sentido do
 movimento, portanto, ela será negativa.
@@ -389,29 +456,45 @@ A força resultante em C: $F_C=m_C\centerdot a$
 
 Como $F = 4,2 N$, temos:
 
-$4,2 = (1,0 + 2,0 + 3,0).a
+$$
+\begin{gathered}
+4,2 = (1,0 + 2,0 + 3,0).a
 \\ a = 4,2/6\\
-a = 0,7 m/s^2$
+a = 0,7 m/s^2
+\end{gathered}
+$$
 
 Encontrada a aceleração devemos encontrar o valor da resultante em B.
 A resultante em B é: $F_B = F_A – F_C$
 Subtraído as equações B e C temos:
 
-$F_A = (m_B + m_C) . a \\
+$$
+\begin{gathered}
+F_A = (m_B + m_C) . a \\
 F_A = (2,0 + 3,0). 0,7\\
 F_A = 5,0 . 0,7\\
-F_A = 3,5 N$
+F_A = 3,5 N
+\end{gathered}
+$$
 
 Encontrando o valor de $F_C$
 
-$F_C = mC . a\\
+$$
+\begin{gathered}
+F_C = mC . a\\
 F_C = 3,0 . 0,7\\
-F_C = 2,1 N$
+F_C = 2,1 N
+\end{gathered}
+$$
 
 Assim:
 
-$F_B = 3,5 – 2,1\\
-F_B = 1,4 N$
+$$
+\begin{gathered}
+F_B = 3,5 – 2,1\\
+F_B = 1,4 N
+\end{gathered}
+$$
 
 Concluímos então que a força resultante em B é igual a 1,4 N.
 

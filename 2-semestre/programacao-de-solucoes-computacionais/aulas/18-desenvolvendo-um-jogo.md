@@ -37,7 +37,7 @@ Neste material, iremos utilizar recursos de programação orientada a objetos pa
     
     ---
     
-2. **Construindo um personagem** — ****Uma vez feita a descrição, podemos construir um personagem propriamente dito. Para isso, vamos escrever uma classe diferente, cuja finalidade será abrigar o método main. Assim, mantemos a classe Personagem altamente coesa, já que ela permanece com uma única responsabilidade, resolvendo somente um problema (descrever o que é personagem). Veja um teste inicial no código abaixo:
+2. **Construindo um personagem** — Uma vez feita a descrição, podemos construir um personagem propriamente dito. Para isso, vamos escrever uma classe diferente, cuja finalidade será abrigar o método main. Assim, mantemos a classe Personagem altamente coesa, já que ela permanece com uma única responsabilidade, resolvendo somente um problema (descrever o que é personagem). Veja um teste inicial no código abaixo:
     
     ```java
     public class Jogo {
@@ -154,7 +154,7 @@ Neste material, iremos utilizar recursos de programação orientada a objetos pa
     
     ---
     
-1. **Encapsulamento** — ****O funcionamento do jogo depende do estado em que cada personagem se encontra. O estado de um objeto é caracterizado pelos valores que ele possui em suas variáveis de instância. No momento, qualquer classe tem acesso direto às variáveis energia, fome e sono e, portanto, têm a possibilidade de comprometer o estado de objetos existentes no sistema. É uma excelente prática fazer com que **toda classe seja responsável pela manutenção do estado de seus objetos**. Desejamos que, a qualquer momento, os objetos do sistema estejam em estado consistente e desejamos que essa verificação seja feita pelas classes a partir das quais foram construídos. Quando uma classe **encapsula** seus detalhes de implementação, ela restringe o acesso a eles. As demais classes não mais podem acessá-los diretamente. Assim, a consistência do estado de cada objeto fica sob responsabilidade de sua própria classe. Em Java, para encapsular detalhes de implementação de uma classe, utilizamos o **modificador de acesso** `private`. Veja a listagem abaixo:
+1. **Encapsulamento** — O funcionamento do jogo depende do estado em que cada personagem se encontra. O estado de um objeto é caracterizado pelos valores que ele possui em suas variáveis de instância. No momento, qualquer classe tem acesso direto às variáveis energia, fome e sono e, portanto, têm a possibilidade de comprometer o estado de objetos existentes no sistema. É uma excelente prática fazer com que **toda classe seja responsável pela manutenção do estado de seus objetos**. Desejamos que, a qualquer momento, os objetos do sistema estejam em estado consistente e desejamos que essa verificação seja feita pelas classes a partir das quais foram construídos. Quando uma classe **encapsula** seus detalhes de implementação, ela restringe o acesso a eles. As demais classes não mais podem acessá-los diretamente. Assim, a consistência do estado de cada objeto fica sob responsabilidade de sua própria classe. Em Java, para encapsular detalhes de implementação de uma classe, utilizamos o **modificador de acesso** `private`. Veja a listagem abaixo:
     
     ```java
     private int energia = 10;
