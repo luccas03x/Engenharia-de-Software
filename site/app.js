@@ -254,7 +254,7 @@ function telaNaoEncontrada() {
 const ANO_INICIO = 2023;
 const FIM_GRADUACAO = '08/12/2026';
 // TCC: aparece no 8º semestre, mas ainda sem página (não é clicável)
-const TCC = `<div class="tl-curso off" aria-disabled="true"><span class="tl-em">👥</span>
+const TCC = `<div class="tl-curso off" aria-disabled="true"><span class="tl-em">📜</span>
     <span><b>Trabalho de Conclusão de Curso</b><small>TCC em grupo</small></span></div>`;
 function periodo(c) {
   if (c.sem > 0) return { ano: ANO_INICIO + Math.floor((c.sem - 1) / 2), metade: (c.sem - 1) % 2 + 1 };
@@ -281,7 +281,7 @@ function telaLinhaDoTempo() {
           return `<div class="tl-periodo"><div class="tl-p-head"><h3>${sem}º semestre</h3><span>${m === 1 ? 'fev – jun' : 'ago – dez'} ${ano} · ${aulas} aulas</span></div>
             <div class="tl-cursos">${cs.sort((a, b) => (a.sem > 0 ? 0 : 1) - (b.sem > 0 ? 0 : 1)).map(item).join('')}${sem === 8 ? TCC : ''}</div></div>`;
         }).join('')}
-        ${ano === anos[anos.length - 1] ? `<div class="tl-marco fim"><span class="tl-ponto">🎓</span><div><b>Formado em Engenharia de Software</b><small>${FIM_GRADUACAO}</small></div></div>` : ''}
+        ${ano === anos[anos.length - 1] ? `<div class="tl-marco fim"><span class="tl-ponto">🎓</span><div><b>Término da graduação</b><small>${FIM_GRADUACAO} · Engenharia de Software na Universidade São Judas Tadeu</small></div></div>` : ''}
       </section>`).join('')}
     </div>`;
 }

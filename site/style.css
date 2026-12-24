@@ -272,6 +272,7 @@ a.row:hover, .row.go:hover { background: var(--panel2); }
 .tl-marco b { display: block; font: 600 16px Poppins, sans-serif; }
 .tl-marco small { color: var(--mut); font-size: 13px; }
 .tl-marco.fim .tl-ponto { background: var(--grad); border: 0; }
+.tl-marco.fim { margin-top: 30px; }
 .tl-periodo { background: var(--panel); border: 1px solid var(--line); border-radius: 16px; padding: 16px 18px; margin-bottom: 16px; }
 .tl-p-head { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; flex-wrap: wrap; margin-bottom: 12px; }
 .tl-p-head h3 { font: 600 17px Poppins, sans-serif; }
