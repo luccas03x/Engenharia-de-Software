@@ -91,7 +91,7 @@ function sidebar(ativo) {
       <a href="#/materiais" class="${ativo === 'mat' ? 'on' : ''}">📎 Materiais<span>${totalMats()}</span></a>
       <a href="#/linha-do-tempo" class="${ativo === 'tl' ? 'on' : ''}">🕒 Linha do tempo</a>
     </nav>
-    <div class="nav-t">Semestres</div>
+    <div class="nav-t">Cursos</div>
     <nav class="nav">${sems}</nav>
     ${CERT.length ? `<div class="nav-t">Certificados</div>
     <nav class="nav">${CERT_TIPOS.map(([t, nome]) => `<a href="#/certificados/${t}" class="${ativo === 'c' + t ? 'on' : ''}">${nome}<span>${CERT.filter(x => x.tipo === t).length}</span></a>`).join('')}</nav>` : ''}`;
@@ -120,7 +120,8 @@ function topo(placeholder) {
 function telaInicio() {
   sidebar(filtro === null ? 'home' : 's' + filtro);
   const lista = D.filter(c => filtro === null || c.sem === filtro || (filtro === 'bacharelado' && c.sem > 0));
-  const stats = [['📚', D.length, 'Disciplinas'], ['📝', totalAulas(), 'Aulas anotadas'], ['📎', totalMats(), 'Slides e PDFs'],
+  // D.length + 1: o TCC também conta como disciplina, mas não fica em dados.json
+  const stats = [['📚', D.length + 1, 'Disciplinas'], ['📝', totalAulas(), 'Aulas anotadas'], ['📎', totalMats(), 'Slides e PDFs'],
     ['🎓', horas(H_BACHARELADO), 'Bacharelado'], ['🏅', horas(H_EXTENSAO + horasDual()), 'Extensão e DUAL']];
   $('#main').innerHTML = topo(`Buscar em ${totalAulas()} aulas, fórmulas, conceitos…`) + `
     <section class="hero">
