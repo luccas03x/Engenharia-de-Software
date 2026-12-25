@@ -87,9 +87,9 @@ function sidebar(ativo) {
   $('#sidebar').innerHTML = `
     <a class="logo" href="#/"><i><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 10 12 5 2 10l10 5 10-5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/><path d="M22 10v6"/></svg></i><div>Anotações<small>Engenharia de Software</small></div></a>
     <nav class="nav">
-      <a href="#/" class="${ativo === 'home' ? 'on' : ''}">🏠 Início</a>
-      <a href="#/materiais" class="${ativo === 'mat' ? 'on' : ''}">📎 Materiais<span>${totalMats()}</span></a>
-      <a href="#/linha-do-tempo" class="${ativo === 'tl' ? 'on' : ''}">🕒 Linha do tempo</a>
+      <a href="#/" class="${ativo === 'home' ? 'on' : ''}">Início</a>
+      <a href="#/materiais" class="${ativo === 'mat' ? 'on' : ''}">Materiais<span>${totalMats()}</span></a>
+      <a href="#/linha-do-tempo" class="${ativo === 'tl' ? 'on' : ''}">Linha do tempo</a>
     </nav>
     <div class="nav-t">Cursos</div>
     <nav class="nav">${sems}</nav>
