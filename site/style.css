@@ -15,7 +15,7 @@
   --link: #e2a6ff;
   --pre: #0b0714;       /* fundo dos blocos de código */
   --rodape: #6d6186;
-  --off: #5e5275;
+  --off: #8476a0;
   --sombra: rgba(0,0,0,.5);
 }
 
@@ -35,7 +35,7 @@
   --link: #8a24c9;
   --pre: #f5f0fc;
   --rodape: #8a7ea3;
-  --off: #b3a8c7;
+  --off: #85799d;
   --sombra: rgba(60,30,100,.15);
 }
 [data-theme="light"] .btn { background: rgba(155,48,217,.08); border-color: rgba(155,48,217,.3); }
@@ -337,7 +337,7 @@ a.tcc-pessoa:hover { border-color: var(--acc); }
 [data-theme="light"] .kv .ok { color: #15803d; }
 .kv .pend { display: block; font-weight: 400; color: var(--mut); font-size: 12px; margin-top: 2px; }
 .pend-cover { position: relative; display: grid !important; place-items: center; background: none !important; }
-.pend-cover svg { opacity: .55; }
+.pend-cover svg { filter: saturate(.55) brightness(.72); }
 .pend-box { position: relative; display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 16px 26px; border-radius: 16px; background: rgba(15,10,26,.7); border: 1px solid rgba(255,255,255,.15); color: #fff; }
 .pend-box span { font-size: 30px; }
 .pend-box b { font: 600 17px Poppins, sans-serif; }

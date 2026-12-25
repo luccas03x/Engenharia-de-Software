@@ -9,7 +9,7 @@ const REPO = 'https://github.com/luccas03x/Engenharia-de-Software';
 
 let D = [];          // disciplinas
 let BUSCA = null;    // índice de busca (carregado sob demanda)
-let CERT = [];       // certificados dos cursos de extensão e DUAL (site/certificados.json)
+let CERT = [];       // certificados: extensão e DUAL (site/certificados.json) + microcertificados do bacharelado (MICRO)
 let filtro = null;   // semestre selecionado na tela inicial (null = todos, 'bacharelado' = 1º ao 8º, 0 = extensão, -1 = cursos DUAL)
 
 /* ---------- capas ---------- */
@@ -185,7 +185,7 @@ function telaDisciplina(c, soMaterial) {
       ${aulas.map(a => `<div class="row go" tabindex="0" role="link" data-go="#/d/${c.slug}/${a.n}">
         <span class="n">${String(a.n).padStart(2, '0')}</span><span class="t">${esc(a.nome)}</span>
         <span class="d">${a.data}</span><span class="p" title="${esc(a.prof)}">${esc(a.prof)}</span>
-        <span class="b">${a.mats.length ? a.mats.map(m => btnMat(m)).join('') : DUAL(c) ? '' : '<span class="btn off">sem material</span>'}</span>
+        <span class="b">${a.mats.length ? a.mats.map(m => btnMat(m)).join('') : DUAL(c) || !nMats(c) ? '' : '<span class="btn off">sem material</span>'}</span>
       </div>`).join('')}
     </section>`;
 }
@@ -274,7 +274,7 @@ function telaNaoEncontrada() {
 // período (ano e metade do ano) de um curso: semestres pela grade, extensão e DUAL pela data da 1ª aula
 const ANO_INICIO = 2023;
 const FIM_GRADUACAO = '08/12/2026';
-// TCC: aparece no 8º semestre, mas ainda sem página (não é clicável)
+// TCC: card na linha do tempo (8º semestre), que abre a página #/tcc
 const TCC = `<a class="tl-curso" href="#/tcc"><span class="tl-em">📜</span>
     <span><b>Trabalho de Conclusão de Curso</b><small><i class="tl-tag tcc">TCC</i>Adoção de IA</small></span></a>`;
 
@@ -420,15 +420,18 @@ function telaLinhaDoTempo() {
 
 function telaCertificados(tipo) {
   sidebar('c' + (tipo || ''));
-  const lista = CERT.filter(x => !tipo || x.tipo === tipo);
+  // mesma ordem das abas: Bacharelado, Extensão, Cursos DUAL
+  const ordem = t => CERT_TIPOS.findIndex(([k]) => k === t);
+  const lista = CERT.filter(x => !tipo || x.tipo === tipo).sort((a, b) => ordem(a.tipo) - ordem(b.tipo));
+  const rotulo = t => ({ bacharelado: 'Bacharelado', extensao: 'Extensão', dual: 'DUAL' })[t];
   $('#main').innerHTML = topo(`Buscar em ${totalAulas()} aulas…`) + `
     <div class="bar"><h2>Certificados</h2><div class="chips">
       <a class="chip ${!tipo ? 'on' : ''}" href="#/certificados">Todos</a>
       ${CERT_TIPOS.map(([t, nome]) => `<a class="chip ${tipo === t ? 'on' : ''}" href="#/certificados/${t}">${nome}</a>`).join('')}
     </div></div>
     <div class="grid">${lista.map(x => `<div class="card cert">
-      ${x.pdf ? `<a class="cover" href="${esc(x.pdf)}" target="_blank" rel="noopener"><img src="${esc(x.img)}" alt="Certificado: ${esc(x.nome)}" loading="lazy"><div class="tag">${x.tipo === 'dual' ? 'DUAL' : 'Extensão'} · ${x.ano}</div></a>`
-        : `<div class="cover pend-cover">${capaSvg(bySlug(x.curso)?.cor ?? 0, 340, 240)}<div class="pend-box"><span>✅</span><b>Concluído</b><small>PDF em breve</small></div><div class="tag">Bacharelado · ${x.ano}</div></div>`}
+      ${x.pdf ? `<a class="cover" href="${esc(x.pdf)}" target="_blank" rel="noopener"><img src="${esc(x.img)}" alt="Certificado: ${esc(x.nome)}" loading="lazy"><div class="tag">${rotulo(x.tipo)} · ${x.ano}</div></a>`
+        : `<div class="cover pend-cover">${capaSvg(bySlug(x.curso)?.cor ?? 0, 340, 240)}<div class="pend-box"><span>✅</span><b>Concluído</b><small>PDF em breve</small></div><div class="tag">${rotulo(x.tipo)} · ${x.ano}</div></div>`}
       <div class="body"><h3>${esc(x.nome)}</h3><div class="prof">🏫 ${esc(x.inst)}</div>
         <div class="meta"><span>📅 ${esc(x.periodo.replace('Concluído em ', ''))}</span>${x.carga ? `<span>⏱️ ${esc(x.carga)}</span>` : ''}</div>
         <div class="cbtns">${x.pdf ? `<a class="btn" href="${esc(x.pdf)}" target="_blank" rel="noopener">📄 PDF</a>` : '<span class="btn off">📄 PDF indisponível</span>'}${x.curso && bySlug(x.curso) ? `<a class="btn" href="#/d/${x.curso}">📝 Ver anotações</a>` : ''}</div>
@@ -552,7 +555,10 @@ function rota() {
   $('#sidebar').classList.remove('open');
   window.scrollTo(0, 0);
   filtro = null;
-  if (p[0] === 'semestre') { filtro = p[1] === 'bacharelado' ? 'bacharelado' : Number.isNaN(+p[1]) ? null : +p[1]; return telaInicio(); }
+  if (p[0] === 'semestre') {
+    filtro = p[1] === 'bacharelado' ? 'bacharelado' : p[1] && D.some(c => c.sem === +p[1]) ? +p[1] : undefined;
+    return filtro === undefined ? (filtro = null, telaNaoEncontrada()) : telaInicio();
+  }
   if (p[0] === 'materiais') return telaMateriais();
   if (p[0] === 'linha-do-tempo') return telaLinhaDoTempo();
   if (p[0] === 'tcc') return telaTCC();

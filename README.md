@@ -33,9 +33,12 @@ Para ler, o melhor caminho é o **[site](https://luccas03x.github.io/Engenharia-
 
 - 📚 **Disciplinas** em cards, com filtro por semestre
 - 🔎 **Busca** em todas as aulas de uma vez
-- 📝 **Leitor de aulas** com fórmulas, imagens e navegação entre aulas
+- 📝 **Leitor de aulas** com fórmulas, imagens, índice lateral nas aulas longas e navegação entre aulas
 - 📎 **Slides e PDFs** dos professores ligados a cada aula
-- 📜 **Certificados** dos cursos de extensão e DUAL
+- 🕒 **Linha do tempo** da graduação, de 2023 a 2026, semestre por semestre
+- 👥 **Página do TCC** (Adoção de IA), com o link para o repositório do projeto
+- 📜 **Certificados** do bacharelado, dos cursos de extensão e dos cursos DUAL
+- 🌙 **Tema claro e escuro**
 
 ## 🛠️ Tecnologias
 
