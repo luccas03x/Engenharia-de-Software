@@ -15,7 +15,7 @@
 
 Este repositório reúne quase todas as anotações pessoais que eu fiz durante as aulas do curso de **Engenharia de Software** na **Universidade São Judas Tadeu**, de **2023 a 2026**. Eu disse quase todas as anotações porque algumas aulas do curso de extensão e do 8º semestre eu acabei perdendo.
 
-## 🎓 Ementa | Sobre o curso
+## 🎓 Ementa
 
 > A engenharia de software é uma área da engenharia e da computação voltada à especificação, desenvolvimento, manutenção e criação de software, com a aplicação de tecnologias e práticas de gerência de projetos e outras disciplinas, visando organização, produtividade e qualidade. Atualmente, essas tecnologias e práticas englobam linguagem de programação, banco de dados, ferramentas, plataformas, bibliotecas, padrões de projeto de software, processo de software e qualidade de software. Além disso, a engenharia de software deve oferecer mecanismos para se planejar e gerenciar o processo de desenvolvimento de um sistema computacional de qualidade e que atenda às necessidades de um requisitante de software.
 
@@ -31,14 +31,14 @@ Para ler, o melhor caminho é o **[site](https://luccas03x.github.io/Engenharia-
 
 ## ✨ O que tem no site
 
-- 📚 **Disciplinas** em cards, com filtro por semestre
-- 🔎 **Busca** em todas as aulas de uma vez
-- 📝 **Leitor de aulas** com fórmulas, imagens, índice lateral nas aulas longas e navegação entre aulas
-- 📎 **Slides e PDFs** dos professores ligados a cada aula
-- 🕒 **Linha do tempo** da graduação, de 2023 a 2026, semestre por semestre
-- 👥 **Página do TCC** (Adoção de IA), com o link para o repositório do projeto
-- 📜 **Certificados** do bacharelado, dos cursos de extensão e dos cursos DUAL
-- 🌙 **Tema claro e escuro**
+- **Disciplinas** em cards, com filtro por semestre
+- **Busca** em todas as aulas de uma vez
+- **Leitor de aulas** com fórmulas, imagens, índice lateral nas aulas longas e navegação entre aulas
+- **Slides e PDFs** dos professores ligados a cada aula
+- **Linha do tempo** da graduação, de 2023 a 2026, semestre por semestre
+- **Página do TCC** (Adoção de IA), com o link para o repositório do projeto
+- **Certificados** do bacharelado, dos cursos de extensão e dos cursos DUAL
+- **Tema claro e escuro**
 
 ## 🛠️ Tecnologias
 
